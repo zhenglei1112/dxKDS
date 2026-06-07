@@ -9,7 +9,10 @@
       "need_cooking_degree": false,
       "remarks": [],
       "active": true,
-      "appliances": "炸炉"
+      "appliances": "炸炉",
+      "price": 28,
+      "image": "/menu-placeholder.svg",
+      "cost": 4
     },
     {
       "id": "m2",
@@ -20,7 +23,10 @@
       "need_cooking_degree": false,
       "remarks": [],
       "active": true,
-      "appliances": "空气炸锅"
+      "appliances": "空气炸锅",
+      "price": 38,
+      "image": "/menu-placeholder.svg",
+      "cost": 14
     },
     {
       "id": "m3",
@@ -31,7 +37,10 @@
       "need_cooking_degree": false,
       "remarks": [],
       "active": true,
-      "appliances": "微波炉 + 空气炸锅"
+      "appliances": "微波炉 + 空气炸锅",
+      "price": 38,
+      "image": "/menu-placeholder.svg",
+      "cost": 15
     },
     {
       "id": "m4",
@@ -43,7 +52,10 @@
       "remarks": [],
       "active": true,
       "appliances": "微波炉 + 空气炸锅 + 炸炉",
-      "note": "原表为“10分钟以上”"
+      "note": "原表为“10分钟以上”",
+      "price": 42,
+      "image": "/menu-placeholder.svg",
+      "cost": 19.5
     },
     {
       "id": "m5",
@@ -54,7 +66,10 @@
       "need_cooking_degree": false,
       "remarks": [],
       "active": true,
-      "appliances": "砧板/洗切配"
+      "appliances": "砧板/洗切配",
+      "price": 38,
+      "image": "/menu-placeholder.svg",
+      "cost": 13
     },
     {
       "id": "m6",
@@ -65,7 +80,10 @@
       "need_cooking_degree": false,
       "remarks": [],
       "active": true,
-      "appliances": "空气炸锅 + 炸炉 + 配菜"
+      "appliances": "空气炸锅 + 炸炉 + 配菜",
+      "price": 48,
+      "image": "/menu-placeholder.svg",
+      "cost": 14.22
     },
     {
       "id": "m7",
@@ -76,7 +94,10 @@
       "need_cooking_degree": false,
       "remarks": [],
       "active": true,
-      "appliances": "华夫饼机"
+      "appliances": "华夫饼机",
+      "price": 43,
+      "image": "/menu-placeholder.svg",
+      "cost": 9.8
     },
     {
       "id": "m8",
@@ -87,7 +108,10 @@
       "need_cooking_degree": false,
       "remarks": [],
       "active": true,
-      "appliances": "华夫饼机"
+      "appliances": "华夫饼机",
+      "price": 58,
+      "image": "/menu-placeholder.svg",
+      "cost": 12.8
     },
     {
       "id": "m9",
@@ -98,7 +122,10 @@
       "need_cooking_degree": false,
       "remarks": [],
       "active": true,
-      "appliances": "烤箱"
+      "appliances": "烤箱",
+      "price": 24,
+      "image": "/menu-placeholder.svg",
+      "cost": 3.7
     },
     {
       "id": "m10",
@@ -109,7 +136,10 @@
       "need_cooking_degree": false,
       "remarks": [],
       "active": true,
-      "appliances": "烤箱 + 砧板 + 摆盘"
+      "appliances": "烤箱 + 砧板 + 摆盘",
+      "price": 42,
+      "image": "/menu-placeholder.svg",
+      "cost": 8.6
     },
     {
       "id": "m11",
@@ -120,7 +150,10 @@
       "need_cooking_degree": false,
       "remarks": [],
       "active": true,
-      "appliances": "烤箱"
+      "appliances": "烤箱",
+      "price": 38,
+      "image": "/menu-placeholder.svg",
+      "cost": 8
     },
     {
       "id": "m12",
@@ -132,7 +165,10 @@
       "remarks": [],
       "active": true,
       "appliances": "灶台 + 烤箱 + 炸炉 + 砧板/洗切配",
-      "note": "原表为“10分钟以上”"
+      "note": "原表为“10分钟以上”",
+      "price": 58,
+      "image": "/menu-placeholder.svg",
+      "cost": 24
     },
     {
       "id": "m13",
@@ -144,7 +180,10 @@
       "remarks": [],
       "active": true,
       "appliances": "灶台",
-      "note": "原表为“10分钟以上”"
+      "note": "原表为“10分钟以上”",
+      "price": 39.9,
+      "image": "/menu-placeholder.svg",
+      "cost": 11
     },
     {
       "id": "m14",
@@ -155,7 +194,10 @@
       "need_cooking_degree": false,
       "remarks": [],
       "active": true,
-      "appliances": "灶台"
+      "appliances": "灶台",
+      "price": 39.9,
+      "image": "/menu-placeholder.svg",
+      "cost": 9.2
     },
     {
       "id": "m15",
@@ -167,7 +209,10 @@
       "remarks": [],
       "active": true,
       "appliances": "灶台 + 炸炉",
-      "note": "原表为“10分钟以上”"
+      "note": "原表为“10分钟以上”",
+      "price": 42,
+      "image": "/menu-placeholder.svg",
+      "cost": 14.7
     },
     {
       "id": "m16",
@@ -178,7 +223,10 @@
       "need_cooking_degree": false,
       "remarks": [],
       "active": true,
-      "appliances": "灶台 + 微波炉"
+      "appliances": "灶台 + 微波炉",
+      "price": 48,
+      "image": "/menu-placeholder.svg",
+      "cost": 13.7
     },
     {
       "id": "m17",
@@ -189,7 +237,10 @@
       "need_cooking_degree": false,
       "remarks": [],
       "active": true,
-      "appliances": "灶台"
+      "appliances": "灶台",
+      "price": 48,
+      "image": "/menu-placeholder.svg",
+      "cost": 7.5
     },
     {
       "id": "m18",
@@ -201,7 +252,10 @@
       "remarks": [],
       "active": true,
       "appliances": "灶台",
-      "note": "原表缺失，按意面类预估"
+      "note": "原表缺失，按意面类预估",
+      "price": 0,
+      "image": "/menu-placeholder.svg",
+      "cost": 0
     },
     {
       "id": "m19",
@@ -213,7 +267,10 @@
       "remarks": [],
       "active": true,
       "appliances": "灶台",
-      "note": "原表缺失，按烩饭类预估"
+      "note": "原表缺失，按烩饭类预估",
+      "price": 38,
+      "image": "/menu-placeholder.svg",
+      "cost": 8.6
     },
     {
       "id": "m20",
@@ -224,7 +281,10 @@
       "need_cooking_degree": false,
       "remarks": [],
       "active": true,
-      "appliances": "灶台"
+      "appliances": "灶台",
+      "price": 38,
+      "image": "/menu-placeholder.svg",
+      "cost": 12
     },
     {
       "id": "m21",
@@ -235,7 +295,10 @@
       "need_cooking_degree": false,
       "remarks": [],
       "active": true,
-      "appliances": "灶台 + 炸炉 + 配盘"
+      "appliances": "灶台 + 炸炉 + 配盘",
+      "price": 42,
+      "image": "/menu-placeholder.svg",
+      "cost": 13
     },
     {
       "id": "m22",
@@ -246,7 +309,10 @@
       "need_cooking_degree": false,
       "remarks": [],
       "active": true,
-      "appliances": "灶台"
+      "appliances": "灶台",
+      "price": 45,
+      "image": "/menu-placeholder.svg",
+      "cost": 10
     },
     {
       "id": "m23",
@@ -257,7 +323,10 @@
       "need_cooking_degree": false,
       "remarks": [],
       "active": true,
-      "appliances": "灶台 + 配盘"
+      "appliances": "灶台 + 配盘",
+      "price": 58,
+      "image": "/menu-placeholder.svg",
+      "cost": 35
     },
     {
       "id": "m24",
@@ -269,7 +338,10 @@
       "remarks": [],
       "active": true,
       "appliances": "灶台 + 配盘",
-      "note": "原表缺失，按盖饭类预估"
+      "note": "原表缺失，按盖饭类预估",
+      "price": 0,
+      "image": "/menu-placeholder.svg",
+      "cost": 0
     },
     {
       "id": "m25",
@@ -280,7 +352,10 @@
       "need_cooking_degree": false,
       "remarks": [],
       "active": true,
-      "appliances": "炸炉 + 砧板/洗切配"
+      "appliances": "炸炉 + 砧板/洗切配",
+      "price": 38,
+      "image": "/menu-placeholder.svg",
+      "cost": 10
     },
     {
       "id": "m26",
@@ -291,7 +366,10 @@
       "need_cooking_degree": false,
       "remarks": [],
       "active": true,
-      "appliances": "微波炉 + 灶台 + 砧板/洗切配"
+      "appliances": "微波炉 + 灶台 + 砧板/洗切配",
+      "price": 48,
+      "image": "/menu-placeholder.svg",
+      "cost": 24
     },
     {
       "id": "m27",
@@ -302,7 +380,10 @@
       "need_cooking_degree": false,
       "remarks": [],
       "active": true,
-      "appliances": "炸炉 + 砧板/洗切配"
+      "appliances": "炸炉 + 砧板/洗切配",
+      "price": 58,
+      "image": "/menu-placeholder.svg",
+      "cost": 18
     },
     {
       "id": "m28",
@@ -314,7 +395,10 @@
       "remarks": [],
       "active": true,
       "appliances": "烤箱 + 砧板/洗切配",
-      "note": "长时菜品"
+      "note": "长时菜品",
+      "price": 48,
+      "image": "/menu-placeholder.svg",
+      "cost": 12.8
     },
     {
       "id": "m29",
@@ -326,7 +410,10 @@
       "remarks": [],
       "active": true,
       "appliances": "烤箱 + 砧板/洗切配",
-      "note": "长时菜品"
+      "note": "长时菜品",
+      "price": 58,
+      "image": "/menu-placeholder.svg",
+      "cost": 19.8
     },
     {
       "id": "m30",
@@ -338,7 +425,10 @@
       "remarks": [],
       "active": true,
       "appliances": "烤箱 + 砧板/洗切配",
-      "note": "长时菜品"
+      "note": "长时菜品",
+      "price": 68,
+      "image": "/menu-placeholder.svg",
+      "cost": 24.7
     },
     {
       "id": "m31",
@@ -355,7 +445,10 @@
       ],
       "active": true,
       "appliances": "灶台 + 烤箱 + 炸炉 + 砧板/切配",
-      "note": "原表为“20分钟以上”"
+      "note": "原表为“20分钟以上”",
+      "price": 198,
+      "image": "/menu-placeholder.svg",
+      "cost": 90
     },
     {
       "id": "m32",
@@ -366,7 +459,10 @@
       "need_cooking_degree": false,
       "remarks": [],
       "active": true,
-      "appliances": "灶台"
+      "appliances": "灶台",
+      "price": 28,
+      "image": "/menu-placeholder.svg",
+      "cost": 9.5
     },
     {
       "id": "m33",
@@ -377,7 +473,10 @@
       "need_cooking_degree": false,
       "remarks": [],
       "active": true,
-      "appliances": "炸炉 + 灶台"
+      "appliances": "炸炉 + 灶台",
+      "price": 42,
+      "image": "/menu-placeholder.svg",
+      "cost": 17.5
     },
     {
       "id": "m34",
@@ -388,7 +487,10 @@
       "need_cooking_degree": false,
       "remarks": [],
       "active": true,
-      "appliances": "炸炉 + 灶台"
+      "appliances": "炸炉 + 灶台",
+      "price": 48,
+      "image": "/menu-placeholder.svg",
+      "cost": 14
     },
     {
       "id": "m35",
@@ -400,7 +502,10 @@
       "remarks": [],
       "active": true,
       "appliances": "炸炉 + 灶台 + 烤箱",
-      "note": "原表为“10分钟以上”"
+      "note": "原表为“10分钟以上”",
+      "price": 58,
+      "image": "/menu-placeholder.svg",
+      "cost": 31
     },
     {
       "id": "m36",
@@ -411,7 +516,10 @@
       "need_cooking_degree": false,
       "remarks": [],
       "active": true,
-      "appliances": "炸炉 + 灶台"
+      "appliances": "炸炉 + 灶台",
+      "price": 42,
+      "image": "/menu-placeholder.svg",
+      "cost": 19
     },
     {
       "id": "m37",
@@ -422,7 +530,10 @@
       "need_cooking_degree": false,
       "remarks": [],
       "active": true,
-      "appliances": "微波炉 + 烤箱 + 砧板/洗切配"
+      "appliances": "微波炉 + 烤箱 + 砧板/洗切配",
+      "price": 168,
+      "image": "/menu-placeholder.svg",
+      "cost": 53
     },
     {
       "id": "m38",
@@ -434,7 +545,10 @@
       "remarks": [],
       "active": true,
       "appliances": "灶台",
-      "note": "原表缺失，按热菜类咖喱菜品预估"
+      "note": "原表缺失，按热菜类咖喱菜品预估",
+      "price": 0,
+      "image": "/menu-placeholder.svg",
+      "cost": 7
     },
     {
       "id": "m39",
@@ -445,7 +559,10 @@
       "need_cooking_degree": false,
       "remarks": [],
       "active": true,
-      "appliances": "灶台"
+      "appliances": "灶台",
+      "price": 68,
+      "image": "/menu-placeholder.svg",
+      "cost": 25
     },
     {
       "id": "m40",
@@ -457,7 +574,10 @@
       "remarks": [],
       "active": true,
       "appliances": "烤箱 + 灶台 + 砧板/洗切配 + 配盘",
-      "note": "长时菜品"
+      "note": "长时菜品",
+      "price": 88,
+      "image": "/menu-placeholder.svg",
+      "cost": 31
     },
     {
       "id": "m41",
@@ -468,7 +588,10 @@
       "need_cooking_degree": false,
       "remarks": [],
       "active": true,
-      "appliances": "炸炉 + 灶台 + 配盘"
+      "appliances": "炸炉 + 灶台 + 配盘",
+      "price": 35,
+      "image": "/menu-placeholder.svg",
+      "cost": 9.5
     },
     {
       "id": "m42",
@@ -480,7 +603,10 @@
       "remarks": [],
       "active": true,
       "appliances": "炸炉 + 灶台",
-      "note": "原表为“20分钟以上”"
+      "note": "原表为“20分钟以上”",
+      "price": 28,
+      "image": "/menu-placeholder.svg",
+      "cost": 5
     },
     {
       "id": "m43",
@@ -491,7 +617,10 @@
       "need_cooking_degree": false,
       "remarks": [],
       "active": true,
-      "appliances": "炸炉 + 砧板/洗切配"
+      "appliances": "炸炉 + 砧板/洗切配",
+      "price": 38,
+      "image": "/menu-placeholder.svg",
+      "cost": 6
     },
     {
       "id": "m44",
@@ -503,7 +632,10 @@
       "remarks": [],
       "active": true,
       "appliances": "砧板",
-      "note": "快出餐"
+      "note": "快出餐",
+      "price": 8,
+      "image": "/menu-placeholder.svg",
+      "cost": 5
     },
     {
       "id": "m45",
@@ -515,7 +647,10 @@
       "remarks": [],
       "active": true,
       "appliances": "备餐/盛饭",
-      "note": "原表工具缺失，按成品盛饭预估"
+      "note": "原表工具缺失，按成品盛饭预估",
+      "price": 3,
+      "image": "/menu-placeholder.svg",
+      "cost": 1
     }
   ],
   "kitchen_stations": [
@@ -982,8 +1117,8 @@
       "people_count": 2,
       "created_at": "2026-06-06T10:25:21.867Z",
       "started_at": "2026-06-06T12:24:00.412Z",
-      "actual_finish_at": null,
-      "status": "cooking",
+      "actual_finish_at": "2026-06-07T07:54:24.742Z",
+      "status": "served",
       "priority": "normal",
       "remark": "",
       "items": [
@@ -994,12 +1129,14 @@
           "quantity": 1,
           "station": "砧板配菜",
           "estimated_minutes": 8,
-          "status": "cooking",
+          "status": "served",
           "remark": "",
-          "started_at": "2026-06-06T12:24:00.412Z"
+          "started_at": "2026-06-06T12:24:00.412Z",
+          "finished_at": "2026-06-07T07:54:24.742Z",
+          "served_at": "2026-06-07T07:54:30.056Z"
         }
       ],
-      "estimated_finish_at": "2026-06-06T12:30:12.412Z"
+      "estimated_finish_at": "2026-06-07T07:54:24.750Z"
     },
     {
       "id": "1012",
@@ -1092,6 +1229,450 @@
         }
       ],
       "estimated_finish_at": "2026-06-06T11:56:47.375Z"
+    },
+    {
+      "id": "1014",
+      "table_no": "A10",
+      "people_count": 3,
+      "created_at": "2026-06-07T05:04:30.245Z",
+      "started_at": "2026-06-07T05:47:47.373Z",
+      "actual_finish_at": "2026-06-07T07:55:56.469Z",
+      "status": "served",
+      "priority": "rush",
+      "remark": "",
+      "items": [
+        {
+          "id": "item_1780808670245_0",
+          "menu_item_id": "m9",
+          "name": "蜂蜜面包",
+          "quantity": 1,
+          "station": "烤箱",
+          "estimated_minutes": 8,
+          "status": "served",
+          "remark": "",
+          "started_at": "2026-06-07T05:47:48.835Z",
+          "finished_at": "2026-06-07T07:55:56.469Z",
+          "served_at": "2026-06-07T09:55:21.120Z"
+        },
+        {
+          "id": "item_1780808670245_1",
+          "menu_item_id": "m10",
+          "name": "金枪鱼三明治",
+          "quantity": 1,
+          "station": "砧板配菜",
+          "estimated_minutes": 6,
+          "status": "served",
+          "remark": "",
+          "started_at": "2026-06-07T05:47:47.373Z",
+          "finished_at": "2026-06-07T05:48:10.232Z",
+          "served_at": "2026-06-07T05:49:09.017Z"
+        },
+        {
+          "id": "item_1780808670245_2",
+          "menu_item_id": "m4",
+          "name": "熔岩爆汁烤肠",
+          "quantity": 1,
+          "station": "炸炉",
+          "estimated_minutes": 12,
+          "status": "served",
+          "remark": "",
+          "started_at": "2026-06-07T05:47:50.242Z",
+          "finished_at": "2026-06-07T07:55:56.469Z",
+          "served_at": "2026-06-07T09:55:21.120Z"
+        },
+        {
+          "id": "item_1780808670245_3",
+          "menu_item_id": "m3",
+          "name": "德式烤肠拼盘",
+          "quantity": 1,
+          "station": "微波/空炸",
+          "estimated_minutes": 10,
+          "status": "served",
+          "remark": "",
+          "finished_at": "2026-06-07T07:55:56.469Z",
+          "served_at": "2026-06-07T09:55:21.120Z"
+        }
+      ],
+      "estimated_finish_at": "2026-06-07T09:55:13.236Z"
+    },
+    {
+      "id": "1015",
+      "table_no": "C33",
+      "people_count": 6,
+      "created_at": "2026-06-07T05:04:47.734Z",
+      "started_at": "2026-06-07T05:47:45.142Z",
+      "actual_finish_at": "2026-06-07T07:55:57.437Z",
+      "status": "served",
+      "priority": "normal",
+      "remark": "",
+      "items": [
+        {
+          "id": "item_1780808687734_0",
+          "menu_item_id": "m32",
+          "name": "黄油煎口蘑",
+          "quantity": 1,
+          "station": "灶台",
+          "estimated_minutes": 10,
+          "status": "served",
+          "remark": "",
+          "finished_at": "2026-06-07T07:55:57.437Z",
+          "served_at": "2026-06-07T09:55:21.990Z"
+        },
+        {
+          "id": "item_1780808687734_1",
+          "menu_item_id": "m25",
+          "name": "照烧鸡扒配时蔬沙拉",
+          "quantity": 1,
+          "station": "砧板配菜",
+          "estimated_minutes": 8,
+          "status": "served",
+          "remark": "",
+          "finished_at": "2026-06-07T07:55:57.437Z",
+          "served_at": "2026-06-07T09:55:21.990Z"
+        },
+        {
+          "id": "item_1780808687734_2",
+          "menu_item_id": "m26",
+          "name": "芥子酱鲜虾杏仁藜麦沙拉",
+          "quantity": 1,
+          "station": "砧板配菜",
+          "estimated_minutes": 10,
+          "status": "served",
+          "remark": "",
+          "started_at": "2026-06-07T05:47:45.142Z",
+          "finished_at": "2026-06-07T05:51:01.972Z",
+          "served_at": "2026-06-07T09:55:21.990Z"
+        },
+        {
+          "id": "item_1780808687734_3",
+          "menu_item_id": "m27",
+          "name": "蒂莎Delicious沙拉",
+          "quantity": 1,
+          "station": "砧板配菜",
+          "estimated_minutes": 8,
+          "status": "served",
+          "remark": "",
+          "started_at": "2026-06-07T05:47:51.614Z",
+          "finished_at": "2026-06-07T07:55:57.437Z",
+          "served_at": "2026-06-07T09:55:21.990Z"
+        },
+        {
+          "id": "item_1780808687734_4",
+          "menu_item_id": "m28",
+          "name": "薯香水果披萨",
+          "quantity": 1,
+          "station": "烤箱",
+          "estimated_minutes": 20,
+          "status": "served",
+          "remark": "",
+          "finished_at": "2026-06-07T07:55:57.437Z",
+          "served_at": "2026-06-07T09:55:21.990Z"
+        },
+        {
+          "id": "item_1780808687734_5",
+          "menu_item_id": "m29",
+          "name": "荤香烤肉披萨",
+          "quantity": 1,
+          "station": "烤箱",
+          "estimated_minutes": 16,
+          "status": "served",
+          "remark": "",
+          "finished_at": "2026-06-07T07:55:57.437Z",
+          "served_at": "2026-06-07T09:55:21.990Z"
+        }
+      ],
+      "estimated_finish_at": "2026-06-07T09:55:21.128Z"
+    },
+    {
+      "id": "1016",
+      "table_no": "A55",
+      "people_count": 2,
+      "created_at": "2026-06-07T06:41:18.859Z",
+      "started_at": "2026-06-07T07:54:36.721Z",
+      "actual_finish_at": "2026-06-07T07:54:37.453Z",
+      "status": "served",
+      "priority": "normal",
+      "remark": "",
+      "items": [
+        {
+          "id": "item_1780814478859_0",
+          "menu_item_id": "m5",
+          "name": "水果拼盘",
+          "quantity": 1,
+          "station": "砧板配菜",
+          "estimated_minutes": 8,
+          "status": "served",
+          "remark": "",
+          "started_at": "2026-06-07T07:54:36.721Z",
+          "finished_at": "2026-06-07T07:54:37.453Z",
+          "served_at": "2026-06-07T07:55:33.299Z"
+        },
+        {
+          "id": "item_1780814478859_1",
+          "menu_item_id": "m4",
+          "name": "熔岩爆汁烤肠",
+          "quantity": 1,
+          "station": "炸炉",
+          "estimated_minutes": 12,
+          "status": "served",
+          "remark": "",
+          "started_at": "2026-06-07T07:54:36.721Z",
+          "finished_at": "2026-06-07T07:54:37.453Z",
+          "served_at": "2026-06-07T07:55:33.299Z"
+        },
+        {
+          "id": "item_1780814478859_2",
+          "menu_item_id": "m10",
+          "name": "金枪鱼三明治",
+          "quantity": 1,
+          "station": "砧板配菜",
+          "estimated_minutes": 6,
+          "status": "served",
+          "remark": "",
+          "started_at": "2026-06-07T07:54:36.721Z",
+          "finished_at": "2026-06-07T07:54:37.453Z",
+          "served_at": "2026-06-07T07:55:33.299Z"
+        },
+        {
+          "id": "item_1780814478859_3",
+          "menu_item_id": "m16",
+          "name": "烤牛肉意面",
+          "quantity": 1,
+          "station": "灶台",
+          "estimated_minutes": 6,
+          "status": "served",
+          "remark": "",
+          "started_at": "2026-06-07T07:54:36.721Z",
+          "finished_at": "2026-06-07T07:54:37.453Z",
+          "served_at": "2026-06-07T07:55:33.299Z"
+        },
+        {
+          "id": "item_1780814478859_4",
+          "menu_item_id": "m15",
+          "name": "香煎龙利鱼鲜虾奶油意面",
+          "quantity": 1,
+          "station": "灶台",
+          "estimated_minutes": 12,
+          "status": "served",
+          "remark": "",
+          "started_at": "2026-06-07T07:54:36.721Z",
+          "finished_at": "2026-06-07T07:54:37.453Z",
+          "served_at": "2026-06-07T07:55:33.299Z"
+        }
+      ],
+      "estimated_finish_at": "2026-06-07T07:55:31.099Z"
+    },
+    {
+      "id": "1017",
+      "table_no": "123",
+      "people_count": 2,
+      "created_at": "2026-06-07T10:03:52.763Z",
+      "started_at": "2026-06-07T10:04:02.247Z",
+      "actual_finish_at": "2026-06-07T10:04:47.463Z",
+      "status": "served",
+      "priority": "normal",
+      "remark": "",
+      "items": [
+        {
+          "id": "item_1780826632763_0",
+          "menu_item_id": "m1",
+          "name": "炸薯角",
+          "quantity": 1,
+          "station": "炸炉",
+          "estimated_minutes": 6,
+          "status": "served",
+          "remark": "",
+          "started_at": "2026-06-07T10:04:02.247Z",
+          "finished_at": "2026-06-07T10:04:46.165Z",
+          "served_at": "2026-06-07T10:05:09.464Z"
+        },
+        {
+          "id": "item_1780826632763_1",
+          "menu_item_id": "m42",
+          "name": "番茄炖苏格兰蛋",
+          "quantity": 1,
+          "station": "炸炉",
+          "estimated_minutes": 25,
+          "status": "served",
+          "remark": "",
+          "started_at": "2026-06-07T10:04:37.137Z",
+          "finished_at": "2026-06-07T10:04:47.463Z",
+          "served_at": "2026-06-07T10:05:09.464Z"
+        }
+      ],
+      "estimated_finish_at": "2026-06-07T10:05:05.677Z"
+    },
+    {
+      "id": "1018",
+      "table_no": "345",
+      "people_count": 2,
+      "created_at": "2026-06-07T10:04:22.502Z",
+      "started_at": "2026-06-07T10:04:38.416Z",
+      "actual_finish_at": "2026-06-07T10:05:42.298Z",
+      "status": "served",
+      "priority": "normal",
+      "remark": "",
+      "items": [
+        {
+          "id": "item_1780826662502_0",
+          "menu_item_id": "m7",
+          "name": "原味华夫饼",
+          "quantity": 1,
+          "station": "华夫饼机",
+          "estimated_minutes": 6,
+          "status": "served",
+          "remark": "",
+          "started_at": "2026-06-07T10:05:31.943Z",
+          "finished_at": "2026-06-07T10:05:41.739Z",
+          "served_at": "2026-06-07T10:05:45.312Z"
+        },
+        {
+          "id": "item_1780826662502_1",
+          "menu_item_id": "m14",
+          "name": "黑胡椒牛柳意面",
+          "quantity": 1,
+          "station": "灶台",
+          "estimated_minutes": 8,
+          "status": "served",
+          "remark": "",
+          "started_at": "2026-06-07T10:04:38.416Z",
+          "finished_at": "2026-06-07T10:04:48.401Z",
+          "served_at": "2026-06-07T10:05:45.312Z"
+        },
+        {
+          "id": "item_1780826662502_2",
+          "menu_item_id": "m31",
+          "name": "精选和牛眼肉M5牛排",
+          "quantity": 1,
+          "station": "灶台",
+          "estimated_minutes": 25,
+          "status": "served",
+          "remark": "",
+          "started_at": "2026-06-07T10:05:33.160Z",
+          "finished_at": "2026-06-07T10:05:42.298Z",
+          "served_at": "2026-06-07T10:05:45.312Z"
+        }
+      ],
+      "estimated_finish_at": "2026-06-07T10:05:43.766Z"
+    },
+    {
+      "id": "1019",
+      "table_no": "123",
+      "people_count": 2,
+      "created_at": "2026-06-07T11:24:19.901Z",
+      "started_at": "2026-06-07T11:24:46.437Z",
+      "actual_finish_at": "2026-06-07T11:55:16.801Z",
+      "status": "served",
+      "priority": "normal",
+      "remark": "",
+      "items": [
+        {
+          "id": "item_1780831459900_0",
+          "menu_item_id": "m1",
+          "name": "炸薯角",
+          "quantity": 1,
+          "station": "炸炉",
+          "estimated_minutes": 6,
+          "status": "served",
+          "remark": "",
+          "started_at": "2026-06-07T11:24:46.437Z",
+          "finished_at": "2026-06-07T11:55:16.801Z",
+          "served_at": "2026-06-07T11:55:23.856Z"
+        },
+        {
+          "id": "item_1780831459900_1",
+          "menu_item_id": "m2",
+          "name": "秘制酱烤鸡翅",
+          "quantity": 1,
+          "station": "微波/空炸",
+          "estimated_minutes": 9,
+          "status": "served",
+          "remark": "",
+          "started_at": "2026-06-07T11:24:46.437Z",
+          "finished_at": "2026-06-07T11:55:16.801Z",
+          "served_at": "2026-06-07T11:55:23.856Z"
+        },
+        {
+          "id": "item_1780831459900_2",
+          "menu_item_id": "m3",
+          "name": "德式烤肠拼盘",
+          "quantity": 1,
+          "station": "微波/空炸",
+          "estimated_minutes": 10,
+          "status": "served",
+          "remark": "",
+          "started_at": "2026-06-07T11:24:46.437Z",
+          "finished_at": "2026-06-07T11:55:16.801Z",
+          "served_at": "2026-06-07T11:55:23.856Z"
+        },
+        {
+          "id": "item_1780831459900_3",
+          "menu_item_id": "m4",
+          "name": "熔岩爆汁烤肠",
+          "quantity": 1,
+          "station": "炸炉",
+          "estimated_minutes": 12,
+          "status": "served",
+          "remark": "",
+          "started_at": "2026-06-07T11:24:46.437Z",
+          "finished_at": "2026-06-07T11:55:16.801Z",
+          "served_at": "2026-06-07T11:55:23.856Z"
+        }
+      ],
+      "estimated_finish_at": "2026-06-07T11:55:21.120Z"
+    },
+    {
+      "id": "1020",
+      "table_no": "111",
+      "people_count": 2,
+      "created_at": "2026-06-07T11:45:28.884Z",
+      "started_at": "2026-06-07T11:52:23.666Z",
+      "actual_finish_at": "2026-06-07T11:55:15.180Z",
+      "status": "served",
+      "priority": "normal",
+      "remark": "",
+      "items": [
+        {
+          "id": "item_1780832728884_0",
+          "menu_item_id": "m1",
+          "name": "炸薯角",
+          "quantity": 1,
+          "station": "炸炉",
+          "estimated_minutes": 6,
+          "status": "served",
+          "remark": "",
+          "started_at": "2026-06-07T11:55:13.029Z",
+          "finished_at": "2026-06-07T11:55:15.180Z",
+          "served_at": "2026-06-07T11:55:24.724Z"
+        },
+        {
+          "id": "item_1780832728884_1",
+          "menu_item_id": "m2",
+          "name": "秘制酱烤鸡翅",
+          "quantity": 1,
+          "station": "微波/空炸",
+          "estimated_minutes": 9,
+          "status": "served",
+          "remark": "",
+          "started_at": "2026-06-07T11:52:23.666Z",
+          "finished_at": "2026-06-07T11:55:09.180Z",
+          "served_at": "2026-06-07T11:55:24.724Z"
+        },
+        {
+          "id": "item_1780832728884_2",
+          "menu_item_id": "m4",
+          "name": "熔岩爆汁烤肠",
+          "quantity": 1,
+          "station": "炸炉",
+          "estimated_minutes": 12,
+          "status": "served",
+          "remark": "",
+          "started_at": "2026-06-07T11:55:13.682Z",
+          "finished_at": "2026-06-07T11:55:15.180Z",
+          "served_at": "2026-06-07T11:55:24.724Z"
+        }
+      ],
+      "estimated_finish_at": "2026-06-07T11:55:23.866Z"
     }
   ]
 }

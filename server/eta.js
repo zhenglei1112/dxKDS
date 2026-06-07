@@ -7,6 +7,7 @@ export function calculateETA(orders, menu, stations, config, currentTimeMs = Dat
   const busyFactor = busy_factors[busy_mode] || 1.0;
   const parallelCoef = parallel_coefs[busy_mode] || 0.3;
   const bufferMs = (buffer_minutes || 3) * 60 * 1000;
+  const minuteMs = 60 * 1000;
 
   // 辅助函数：将菜单项转成快速查找的 map
   const menuMap = new Map(menu.map(item => [item.id, item]));
@@ -18,6 +19,16 @@ export function calculateETA(orders, menu, stations, config, currentTimeMs = Dat
   const activeOrders = orders
     .filter(o => o.status !== 'served' && o.status !== 'cancelled')
     .sort((a, b) => new Date(a.created_at).getTime() - new Date(b.created_at).getTime());
+  const activeCreatedTimes = activeOrders
+    .map(o => new Date(o.created_at).getTime())
+    .filter(t => !Number.isNaN(t));
+  const scheduleStartMs = activeCreatedTimes.length > 0 ? Math.min(...activeCreatedTimes) : currentTimeMs;
+  const activeKitchenItemCount = activeOrders.reduce((sum, order) => {
+    return sum + (order.items || [])
+      .filter(needsKitchenWork)
+      .reduce((itemSum, item) => itemSum + (Number(item.quantity) || 1), 0);
+  }, 0);
+  const loadDelayMs = Math.min(activeKitchenItemCount, 12) * 0.5 * minuteMs;
 
   if (eta_mode === 'order_parallel') {
     // ==========================================
@@ -85,15 +96,25 @@ export function calculateETA(orders, menu, stations, config, currentTimeMs = Dat
           .slice(0, index)
           .filter(o => o.status === 'pending').length;
         
-        const queueDelay = priorPendingCount * 2 * 60 * 1000; // 每个前置 pending 订单加 2 分钟
-        estFinishTime = currentTimeMs + queueDelay + totalDuration;
+        const queueDelay = priorPendingCount * 2 * minuteMs + loadDelayMs; // 前置单量和当前活跃菜品都会增加排队压力
+        const elapsedMs = Math.max(0, currentTimeMs - createdTime);
+        estFinishTime = createdTime + queueDelay + totalDuration;
+
+        // 已经等待过的订单不能每次刷新都从头重算；给一部分等待时间折抵，剩余至少保留 1 分钟。
+        if (estFinishTime > currentTimeMs) {
+          estFinishTime = Math.max(currentTimeMs + minuteMs, estFinishTime - elapsedMs * 0.35);
+        }
       } else {
         // 制作中 (cooking / part_finished)
         const startTime = order.started_at ? new Date(order.started_at).getTime() : createdTime;
         // 预计完成 = 开始时间 + 总时长
         // 但不能早于 当前时间 + 剩余最长菜品时间
         const minRemainingTime = maxTime;
-        estFinishTime = Math.max(startTime + totalDuration, currentTimeMs + minRemainingTime);
+        const elapsedSinceStart = Math.max(0, currentTimeMs - startTime);
+        estFinishTime = startTime + totalDuration;
+        if (estFinishTime > currentTimeMs) {
+          estFinishTime = Math.max(currentTimeMs + minRemainingTime, estFinishTime - elapsedSinceStart * 0.25);
+        }
       }
 
       return {
@@ -109,7 +130,7 @@ export function calculateETA(orders, menu, stations, config, currentTimeMs = Dat
     // 键为工位名称，值为时间戳
     const stationFreeTime = {};
     stations.forEach(st => {
-      stationFreeTime[st.name] = currentTimeMs;
+      stationFreeTime[st.name] = scheduleStartMs;
     });
 
     // 已经开始制作的菜品，我们单独跟踪。
@@ -178,9 +199,9 @@ export function calculateETA(orders, menu, stations, config, currentTimeMs = Dat
         const effectiveDuration = itemDuration / capacity;
 
         // 该工位当前最早可用时刻
-        const currentFreeTime = stationFreeTime[stationName] || currentTimeMs;
+        const currentFreeTime = stationFreeTime[stationName] || scheduleStartMs;
         // 该菜品的预计开始时间：不能早于工位可用时刻，也不能早于订单可制作时刻（若是 pending 订单，则是当前时间或下单时间；若是 cooking 订单，则是订单开始时间）
-        const estStart = Math.max(currentFreeTime, order.status === 'pending' ? currentTimeMs : orderStartTime);
+        const estStart = Math.max(currentFreeTime, order.status === 'pending' ? createdTime : orderStartTime);
         const estFinish = estStart + effectiveDuration;
 
         itemFinishTimes[`${order.id}_${item.id}`] = estFinish;

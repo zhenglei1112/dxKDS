@@ -14,14 +14,33 @@ const isPackaged = !!process.pkg || (process.execPath && !process.execPath.toLow
 // 打包环境下的基础目录（exe 所在目录）
 const baseDir = isPackaged ? path.dirname(process.execPath) : __dirname;
 // 检测是否为生产模式或已打包模式
-const isProd = process.env.NODE_ENV === 'production' || isPackaged || fs.existsSync(path.join(baseDir, 'dist'));
+const isProd = process.env.NODE_ENV === 'production' || isPackaged;
 
 async function startServer() {
   const app = express();
   app.use(express.json());
 
+  app.get('/favicon.ico', (req, res) => {
+    const faviconPath = path.join(baseDir, 'favicon.ico');
+    if (fs.existsSync(faviconPath)) {
+      res.sendFile(faviconPath);
+      return;
+    }
+    res.status(404).end();
+  });
+
   // SSE 客户端连接池
   let clients = [];
+
+  function createStatePayload(orders, menu, stations, config) {
+    return {
+      serverTime: new Date().toISOString(),
+      orders,
+      menu,
+      kitchen_stations: stations,
+      config
+    };
+  }
 
   // 广播状态更新
   function broadcast(data) {
@@ -45,12 +64,7 @@ async function startServer() {
       const updatedOrders = calculateETA(orders, menu, stations, config);
       await db.saveOrders(updatedOrders);
 
-      broadcast({
-        orders: updatedOrders,
-        menu,
-        kitchen_stations: stations,
-        config
-      });
+      broadcast(createStatePayload(updatedOrders, menu, stations, config));
     } catch (err) {
       console.error('Error in triggerUpdate:', err);
     }
@@ -80,12 +94,7 @@ async function startServer() {
       const updatedOrders = calculateETA(orders, menu, stations, config);
       await db.saveOrders(updatedOrders);
 
-      res.write(`data: ${JSON.stringify({
-        orders: updatedOrders,
-        menu,
-        kitchen_stations: stations,
-        config
-      })}\n\n`);
+      res.write(`data: ${JSON.stringify(createStatePayload(updatedOrders, menu, stations, config))}\n\n`);
     } catch (err) {
       console.error('Error sending initial state:', err);
     }
@@ -100,6 +109,17 @@ async function startServer() {
   // ==========================================
 
   // 1. 系统配置接口
+  app.get('/api/state', async (req, res) => {
+    const menu = await db.getMenu();
+    const stations = await db.getStations();
+    const config = await db.getConfig();
+    const orders = await db.getOrders();
+    const updatedOrders = calculateETA(orders, menu, stations, config);
+    await db.saveOrders(updatedOrders);
+
+    res.json(createStatePayload(updatedOrders, menu, stations, config));
+  });
+
   app.get('/api/config', async (req, res) => {
     res.json(await db.getConfig());
   });
@@ -125,6 +145,9 @@ async function startServer() {
       category: req.body.category || '其它',
       station: req.body.station || '热厨',
       base_minutes: Number(req.body.base_minutes) || 10,
+      price: Number(req.body.price) || 0,
+      cost: Number(req.body.cost) || 0,
+      image: req.body.image || '/menu-placeholder.svg',
       need_cooking_degree: !!req.body.need_cooking_degree,
       remarks: req.body.remarks || [],
       active: true
@@ -181,7 +204,7 @@ async function startServer() {
 
   // 下单
   app.post('/api/orders', async (req, res) => {
-    const { table_no, people_count, items, remark } = req.body;
+    const { table_no, people_count, dining_type, items, remark } = req.body;
     if (!table_no || !items || items.length === 0) {
       return res.status(400).json({ error: 'Invalid order parameters' });
     }
@@ -208,6 +231,8 @@ async function startServer() {
         menu_item_id: item.menu_item_id,
         name: menuItem ? menuItem.name : '未知菜品',
         quantity: Number(item.quantity) || 1,
+        price: menuItem ? Number(menuItem.price) || 0 : 0,
+        cost: menuItem ? Number(menuItem.cost) || 0 : 0,
         station: menuItem ? menuItem.station : '热厨',
         estimated_minutes: menuItem ? menuItem.base_minutes : 10,
         status: 'pending', // pending, cooking, finished, abnormal
@@ -219,6 +244,7 @@ async function startServer() {
       id: orderId,
       table_no,
       people_count: Number(people_count) || 1,
+      dining_type: dining_type === 'takeaway' ? 'takeaway' : 'dine_in',
       created_at: new Date().toISOString(),
       started_at: null,
       actual_finish_at: null,

@@ -4,6 +4,7 @@
   "type": "module",
   "scripts": {
     "dev": "node server.js",
+    "start": "set NODE_ENV=production&& node server.js",
     "build": "vite build",
     "build:exe": "node scripts/build-exe.js",
     "preview": "vite preview"

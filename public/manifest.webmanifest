@@ -1,0 +1,17 @@
+{
+  "name": "KDS 手机端",
+  "short_name": "KDS",
+  "start_url": "/m/foh",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#f4f6f8",
+  "theme_color": "#172033",
+  "icons": [
+    {
+      "src": "/pwa-icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

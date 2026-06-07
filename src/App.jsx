@@ -59,7 +59,7 @@ function getETAColorClass(order, now) {
 }
 
 export default function App() {
-  const [activeTab, setActiveTab] = useState('foh'); // foh, kds, admin
+  const [activeTab, setActiveTab] = useState('foh'); // foh, queue, kds, admin
   const [adminSubTab, setAdminSubTab] = useState('stats'); // stats, menu, config
   const [isAdminUnlocked, setIsAdminUnlocked] = useState(() => {
     return typeof sessionStorage !== 'undefined' && sessionStorage.getItem('adminUnlocked') === 'true';
@@ -82,6 +82,7 @@ export default function App() {
   // 前厅 FOH 状态
   const [fohCategory, setFohCategory] = useState('全部');
   const [cart, setCart] = useState([]); // { menu_item_id, quantity, remark, cooking_degree }
+  const [fohDiningType, setFohDiningType] = useState('dine_in');
   const [fohTableNo, setFohTableNo] = useState('');
   const [fohPeopleCount, setFohPeopleCount] = useState(2);
   const [fohOrderRemark, setFohOrderRemark] = useState('');
@@ -199,6 +200,14 @@ export default function App() {
     ));
   };
 
+  const clearOrderEntry = () => {
+    setCart([]);
+    setFohDiningType('dine_in');
+    setFohTableNo('');
+    setFohPeopleCount(2);
+    setFohOrderRemark('');
+  };
+
   const submitOrder = async () => {
     if (!fohTableNo.trim()) {
       alert('请输入桌号！');
@@ -212,6 +221,7 @@ export default function App() {
     const payload = {
       table_no: fohTableNo,
       people_count: fohPeopleCount,
+      dining_type: fohDiningType,
       remark: fohOrderRemark,
       items: cart.map(i => ({
         menu_item_id: i.menu_item_id,
@@ -227,10 +237,7 @@ export default function App() {
         body: JSON.stringify(payload)
       });
       if (res.ok) {
-        setCart([]);
-        setFohTableNo('');
-        setFohPeopleCount(2);
-        setFohOrderRemark('');
+        clearOrderEntry();
       } else {
         alert('提交订单失败');
       }
@@ -355,6 +362,18 @@ export default function App() {
     }
   };
 
+  const handleUpdateMenuField = async (itemId, field, value) => {
+    try {
+      await fetch(`/api/menu/${itemId}`, {
+        method: 'PUT',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ [field]: field === 'price' || field === 'cost' ? Number(value) || 0 : value })
+      });
+    } catch (err) {
+      console.error(err);
+    }
+  };
+
   const handleUpdateStationCapacity = async (stationId, val) => {
     const capacity = parseFloat(val);
     if (isNaN(capacity) || capacity <= 0) return;
@@ -409,27 +428,35 @@ export default function App() {
     return (
       <header className="app-header">
         <div className="logo-section">
-          <span className="logo-icon">🍽️</span>
-          <span className="logo-title">帝星咖啡后厨出餐监控系统</span>
+          <span className="logo-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" focusable="false">
+              <path d="M17 21a1 1 0 0 0 1-1v-5.35c0-.457.316-.844.727-1.041a4 4 0 0 0-2.134-7.589 5 5 0 0 0-9.186 0 4 4 0 0 0-2.134 7.588c.411.198.727.585.727 1.041V20a1 1 0 0 0 1 1Z" />
+              <path d="M6 17h12" />
+            </svg>
+          </span>
+          <span className="logo-title">帝星咖啡</span>
         </div>
         <div className="nav-links">
           <button 
             className={`nav-btn ${activeTab === 'foh' ? 'active' : ''}`}
             onClick={() => setActiveTab('foh')}
           >
-            📋 前厅下单与队列
+            <span className="nav-icon">▦</span>
+            <span>下单</span>
+          </button>
+          <button 
+            className={`nav-btn ${activeTab === 'queue' ? 'active' : ''}`}
+            onClick={() => setActiveTab('queue')}
+          >
+            <span className="nav-icon">◴</span>
+            <span>出餐</span>
           </button>
           <button 
             className={`nav-btn ${activeTab === 'kds' ? 'active' : ''}`}
             onClick={() => setActiveTab('kds')}
           >
-            🔥 后厨大屏看板
-          </button>
-          <button 
-            className={`nav-btn ${activeTab === 'admin' ? 'active' : ''}`}
-            onClick={openAdminGate}
-          >
-            📊 配置与数据大盘
+            <span className="nav-icon">♨</span>
+            <span>后厨</span>
           </button>
         </div>
         <div className="system-status">
@@ -437,6 +464,12 @@ export default function App() {
             <span className={isConnected ? "sync-dot" : "sync-dot offline"}></span>
             <span>{isConnected ? "实时同步中" : "服务器连接中断"}</span>
           </div>
+          <button
+            className={`admin-entry-btn ${activeTab === 'admin' ? 'active' : ''}`}
+            onClick={openAdminGate}
+          >
+            配置
+          </button>
         </div>
       </header>
     );
@@ -449,13 +482,8 @@ export default function App() {
       ? menu 
       : menu.filter(m => m.category === fohCategory);
 
-    // 活跃队列订单：待制作，制作中，部分完成，已出餐
-    const fohActiveOrders = orders
-      .filter(o => o.status !== 'served' && o.status !== 'cancelled')
-      .sort((a, b) => new Date(a.created_at).getTime() - new Date(b.created_at).getTime());
-
     return (
-      <div className="foh-container">
+      <div className="foh-container order-only">
         {/* 上半部分：录单系统 + 购物车 并排等高 */}
         <div className="foh-top-row">
           <div className="foh-left">
@@ -484,45 +512,39 @@ export default function App() {
                     .reduce((sum, c) => sum + c.quantity, 0);
 
                   return (
-                    <div key={item.id} className={`menu-card ${!item.active ? 'out-of-stock' : ''}`}>
-                      <div className="menu-card-top">
-                        {item.base_minutes >= 15 && (
-                          <span style={{ position: 'absolute', top: '12px', right: '12px', fontSize: '10px', color: '#ef4444', background: '#fef2f2', padding: '2px 6px', borderRadius: '4px', fontWeight: 'bold' }}>
-                            ⏳长时
-                          </span>
-                        )}
-                        <h3 className="menu-card-name" style={{ paddingRight: item.base_minutes >= 15 ? '50px' : '0' }}>{item.name}</h3>
-                        <div className="menu-card-time">⏱️ 标时: {item.base_minutes}分钟</div>
+                    <div
+                      key={item.id}
+                      className={`menu-card ${cartQty > 0 ? 'selected' : ''} ${!item.active ? 'out-of-stock' : ''}`}
+                      onClick={() => item.active && addToCart(item)}
+                      role="button"
+                      tabIndex={item.active ? 0 : -1}
+                      onKeyDown={e => {
+                        if (item.active && (e.key === 'Enter' || e.key === ' ')) {
+                          e.preventDefault();
+                          addToCart(item);
+                        }
+                      }}
+                    >
+                      {cartQty > 0 && <span className="menu-card-qty-badge">{cartQty}</span>}
+                      <div className="menu-card-image-wrap">
+                        <img
+                          className="menu-card-image"
+                          src={item.image || '/menu-placeholder.svg'}
+                          alt={item.name}
+                          loading="lazy"
+                          onError={e => {
+                            e.currentTarget.src = '/menu-placeholder.svg';
+                          }}
+                        />
                       </div>
-                      <div className="menu-card-bottom">
-                        <span className="menu-card-price-mock">
-                          {item.need_cooking_degree ? "需确认熟度" : "直出"}
-                        </span>
-                        {item.active ? (
-                          <div className="quantity-control">
-                            {cartQty > 0 && (
-                              <>
-                                <button 
-                                  className="btn-circle" 
-                                  onClick={() => {
-                                    const matchingCartItems = cart.filter(c => c.menu_item_id === item.id);
-                                    if (matchingCartItems.length > 0) {
-                                      const last = matchingCartItems[matchingCartItems.length - 1];
-                                      removeFromCart(item.id, last.cooking_degree);
-                                    }
-                                  }}
-                                >
-                                  -
-                                </button>
-                                <span>{cartQty}</span>
-                              </>
-                            )}
-                            <button className="btn-add" onClick={() => addToCart(item)}>+</button>
-                          </div>
-                        ) : (
-                          <span style={{ color: '#ef4444', fontSize: '12px', fontWeight: 'bold' }}>估清停售</span>
+                      <div className="menu-card-info">
+                        <h3 className="menu-card-name">{item.name}</h3>
+                        <div className="menu-card-price">¥{Number(item.price || 0).toFixed(2)}</div>
+                        {!item.active && (
+                          <span className="menu-card-soldout">估清停售</span>
                         )}
                       </div>
+                      <span className="menu-card-time-badge">⏱ {item.base_minutes}分钟</span>
                     </div>
                   );
                 })}
@@ -537,6 +559,25 @@ export default function App() {
             </div>
             
             <div className="cart-meta-form">
+              <div className="form-group dining-type-group">
+                <label>用餐方式</label>
+                <div className="dining-toggle" role="group" aria-label="用餐方式">
+                  <button
+                    type="button"
+                    className={fohDiningType === 'dine_in' ? 'active' : ''}
+                    onClick={() => setFohDiningType('dine_in')}
+                  >
+                    堂食
+                  </button>
+                  <button
+                    type="button"
+                    className={fohDiningType === 'takeaway' ? 'active' : ''}
+                    onClick={() => setFohDiningType('takeaway')}
+                  >
+                    打包
+                  </button>
+                </div>
+              </div>
               <div className="form-group">
                 <label>桌号 *</label>
                 <input
@@ -556,6 +597,16 @@ export default function App() {
                   max="20"
                   value={fohPeopleCount}
                   onChange={e => setFohPeopleCount(e.target.value)}
+                />
+              </div>
+              <div className="form-group order-remark-group">
+                <label>整单备注</label>
+                <input
+                  type="text"
+                  className="form-input"
+                  placeholder="例如: 儿童餐先上、打包"
+                  value={fohOrderRemark}
+                  onChange={e => setFohOrderRemark(e.target.value)}
                 />
               </div>
             </div>
@@ -614,142 +665,27 @@ export default function App() {
             </div>
 
             <div className="cart-footer">
-              <div className="form-group" style={{ marginBottom: '10px' }}>
-                <label>整单备注</label>
-                <input
-                  type="text"
-                  className="form-input"
-                  placeholder="例如: 儿童餐先上、打包"
-                  value={fohOrderRemark}
-                  onChange={e => setFohOrderRemark(e.target.value)}
-                />
-              </div>
-
+              <button
+                className="btn-secondary"
+                disabled={cart.length === 0 && !fohTableNo && !fohOrderRemark}
+                onClick={clearOrderEntry}
+              >
+                清除录单
+              </button>
               <button
                 className="btn-primary"
                 disabled={cart.length === 0 || !fohTableNo}
                 onClick={submitOrder}
               >
-                🚀 发送后厨制作
+                <span className="send-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" focusable="false">
+                    <path d="M21 3 9.5 14.5" />
+                    <path d="m21 3-7 18-4.5-6.5L3 10l18-7Z" />
+                  </svg>
+                </span>
+                <span>发送后厨制作</span>
               </button>
             </div>
-          </div>
-        </div>
-
-        {/* 出餐队列 - 全页面宽度 */}
-        <div className="queue-section">
-          <div className="section-title-bar">
-            <h2 className="section-title">⏱️ 前厅出餐实时队列 ({fohActiveOrders.length})</h2>
-          </div>
-          
-          <div className="queue-table-wrapper">
-            {fohActiveOrders.length === 0 ? (
-              <div className="cart-empty">
-                <span className="cart-empty-icon">✓</span>
-                <span>暂无在做订单，所有桌已出餐</span>
-              </div>
-            ) : (
-              <table className="queue-table">
-                <thead>
-                  <tr>
-                    <th>桌号</th>
-                    <th>人数</th>
-                    <th>下单时间</th>
-                    <th>已等待</th>
-                    <th>状态</th>
-                    <th>预计/剩余</th>
-                    <th>操作</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {fohActiveOrders.map(order => {
-                    const elapsedStr = formatTimeElapsed(order.created_at, now);
-                    const isReady = order.status === 'ready';
-                    const etaData = order.estimated_finish_at 
-                      ? formatTimeRemaining(order.estimated_finish_at, now)
-                      : { text: '--', isOver: false };
-                    const warningClass = getETAColorClass(order, now);
-                    const elapsedColor = getElapsedColorClass(order.created_at, now);
-
-                    return (
-                      <React.Fragment key={order.id}>
-                        <tr className="queue-row">
-                          <td>
-                            <span className="foh-table-no">{order.table_no}</span>
-                            {order.priority === 'rush' && <span className="foh-rush-badge">催</span>}
-                          </td>
-                          <td>{order.people_count}人</td>
-                          <td>{new Date(order.created_at).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', second: '2-digit' })}</td>
-                          <td><span className={`foh-elapsed-timer ${elapsedColor}`}>{elapsedStr}</span></td>
-                          <td>
-                            <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-                              <span className={`status-indicator ${order.status}`}>
-                                {order.status === 'pending' && '待制作'}
-                                {order.status === 'cooking' && '制作中'}
-                                {order.status === 'part_finished' && '部分完成'}
-                                {order.status === 'ready' && '可出餐 🔔'}
-                                {order.status === 'served' && '已上菜'}
-                              </span>
-                            </div>
-                          </td>
-                          <td>
-                            <span className={warningClass}>{etaData.text}</span>
-                          </td>
-                          <td>
-                            <div style={{ display: 'flex', gap: '6px' }}>
-                              <button
-                                className={`foh-rush-btn ${order.priority === 'rush' ? 'active' : ''}`}
-                                onClick={() => triggerRushOrder(order.id, order.priority)}
-                              >
-                                {order.priority === 'rush' ? '取消催单' : '催单 🔥'}
-                              </button>
-                              {isReady && (
-                                <button
-                                  className="kds-mini-btn finish-btn"
-                                  onClick={() => triggerConfirmServed(order.id)}
-                                >
-                                  全部上菜 ✅
-                                </button>
-                              )}
-                            </div>
-                          </td>
-                        </tr>
-                        <tr className="queue-items-row">
-                          <td colSpan="7">
-                            <div className="queue-items-flex">
-                              {(order.items || []).map(item => (
-                                <div key={item.id} className={`queue-item-badge ${item.status}`}>
-                                  <span className="q-item-name">
-                                    {item.name}
-                                    {item.remark && <span className="q-item-remark"> ({item.remark})</span>}
-                                  </span>
-                                  <span className="q-item-qty">×{item.quantity}</span>
-                                  <span className="q-item-status-text">
-                                    {item.status === 'pending' && '待做'}
-                                    {item.status === 'cooking' && '在做 ⏳'}
-                                    {item.status === 'finished' && '可传 🔔'}
-                                    {item.status === 'served' && '已上 ✓'}
-                                    {item.status === 'abnormal' && '异常'}
-                                  </span>
-                                  {item.status === 'finished' && (
-                                    <button 
-                                      className="q-item-serve-btn"
-                                      onClick={() => triggerUpdateItemStatus(order.id, item.id, 'served')}
-                                    >
-                                      传菜
-                                    </button>
-                                  )}
-                                </div>
-                              ))}
-                            </div>
-                          </td>
-                        </tr>
-                      </React.Fragment>
-                    );
-                  })}
-                </tbody>
-              </table>
-            )}
           </div>
         </div>
 
@@ -773,6 +709,124 @@ export default function App() {
             </div>
           </div>
         )}
+      </div>
+    );
+  };
+
+  const renderQueue = () => {
+    const fohActiveOrders = orders
+      .filter(o => o.status !== 'served' && o.status !== 'cancelled')
+      .sort((a, b) => new Date(a.created_at).getTime() - new Date(b.created_at).getTime());
+
+    return (
+      <div className="queue-page">
+        <div className="queue-section standalone">
+          <div className="section-title-bar">
+            <h2 className="section-title">⏱️ 前厅出餐实时队列 ({fohActiveOrders.length})</h2>
+          </div>
+
+          <div className="queue-table-wrapper">
+            {fohActiveOrders.length === 0 ? (
+              <div className="cart-empty">
+                <span className="cart-empty-icon">✓</span>
+                <span>暂无在做订单，所有桌已出餐</span>
+              </div>
+            ) : (
+              <div className="queue-card-list">
+                {fohActiveOrders.map(order => {
+                  const elapsedStr = formatTimeElapsed(order.created_at, now);
+                  const isReady = order.status === 'ready';
+                  const etaData = order.estimated_finish_at
+                    ? formatTimeRemaining(order.estimated_finish_at, now)
+                    : { text: '--', isOver: false };
+                  const warningClass = getETAColorClass(order, now);
+                  const elapsedColor = getElapsedColorClass(order.created_at, now);
+
+                  return (
+                    <article key={order.id} className={`queue-order-card ${order.priority === 'rush' ? 'rush' : ''}`}>
+                      <div className="queue-order-main">
+                        <div className="queue-table-cell">
+                          <span className="queue-label">桌号</span>
+                          <span className="queue-table-no">{order.table_no}</span>
+                          {order.priority === 'rush' && <span className="foh-rush-badge">催</span>}
+                        </div>
+                        <div className="queue-meta-cell">
+                          <span className="queue-label">人数</span>
+                          <strong>{order.people_count}人</strong>
+                        </div>
+                        <div className="queue-meta-cell">
+                          <span className="queue-label">下单时间</span>
+                          <strong>{new Date(order.created_at).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', second: '2-digit' })}</strong>
+                        </div>
+                        <div className="queue-meta-cell">
+                          <span className="queue-label">已等待</span>
+                          <span className={`foh-elapsed-timer ${elapsedColor}`}>{elapsedStr}</span>
+                        </div>
+                        <div className="queue-meta-cell">
+                          <span className="queue-label">状态</span>
+                          <span className={`status-indicator ${order.status}`}>
+                            {order.status === 'pending' && '待制作'}
+                            {order.status === 'cooking' && '制作中'}
+                            {order.status === 'part_finished' && '部分完成'}
+                            {order.status === 'ready' && '可出餐 🔔'}
+                            {order.status === 'served' && '已上菜'}
+                          </span>
+                        </div>
+                        <div className="queue-meta-cell">
+                          <span className="queue-label">预计/剩余</span>
+                          <strong className={warningClass}>{etaData.text}</strong>
+                        </div>
+                        <div className="queue-order-actions">
+                          <button
+                            className={`foh-rush-btn ${order.priority === 'rush' ? 'active' : ''}`}
+                            onClick={() => triggerRushOrder(order.id, order.priority)}
+                          >
+                            {order.priority === 'rush' ? '取消催单' : '催单 🔥'}
+                          </button>
+                          {isReady && (
+                            <button
+                              className="kds-mini-btn finish-btn"
+                              onClick={() => triggerConfirmServed(order.id)}
+                            >
+                              全部上菜 ✅
+                            </button>
+                          )}
+                        </div>
+                      </div>
+
+                      <div className="queue-order-items">
+                        {(order.items || []).map(item => (
+                          <div key={item.id} className={`queue-item-badge ${item.status} ${item.name.includes('水果拼盘') ? 'featured-dish' : ''}`}>
+                            <span className="q-item-name">
+                              {item.name}
+                              {item.remark && <span className="q-item-remark"> ({item.remark})</span>}
+                            </span>
+                            <span className="q-item-qty">×{item.quantity}</span>
+                                  <span className={`q-item-status-text ${item.status}`}>
+                              {item.status === 'pending' && '待做'}
+                              {item.status === 'cooking' && '在做 ⏳'}
+                              {item.status === 'finished' && '可传 🔔'}
+                              {item.status === 'served' && '已上 ✓'}
+                              {item.status === 'abnormal' && '异常'}
+                            </span>
+                            {item.status === 'finished' && (
+                              <button
+                                className="q-item-serve-btn"
+                                onClick={() => triggerUpdateItemStatus(order.id, item.id, 'served')}
+                              >
+                                传菜
+                              </button>
+                            )}
+                          </div>
+                        ))}
+                      </div>
+                    </article>
+                  );
+                })}
+              </div>
+            )}
+          </div>
+        </div>
       </div>
     );
   };
@@ -821,15 +875,10 @@ export default function App() {
     sortedKdsOrders.forEach(order => {
       (order.items || []).forEach(item => {
         if (item.status !== 'finished' && item.status !== 'served') {
-          const menuItem = menu.find(m => m.id === item.menu_item_id);
-          const appliances = menuItem ? menuItem.appliances : '';
-
           if (!itemSummaryMap[item.name]) {
             itemSummaryMap[item.name] = {
               name: item.name,
               quantity: 0,
-              station: item.station,
-              appliances: appliances,
               pendingQuantity: 0,
               cookingQuantity: 0,
               abnormalQuantity: 0,
@@ -895,7 +944,7 @@ export default function App() {
                     onChange={e => handleKdsConfigChange('eta_mode', e.target.value)}
                   >
                     <option value="order_parallel">订单整单并行系数</option>
-                    <option value="station_queue">后厨多工位仿真排队</option>
+                    <option value="station_queue">后厨排队估算</option>
                   </select>
                 </div>
               </>
@@ -908,7 +957,7 @@ export default function App() {
           <div className="kds-summary-title">
             <span>🥞 跨订单重复菜品合并栏 (方便后厨合并加工)</span>
             {summarizedItems.filter(sumItem => sumItem.instances.length >= 2).length > 0 && (
-              <span className="kds-sum-count-tag" style={{ marginLeft: '10px', background: '#3b82f6', color: '#ffffff', padding: '2px 8px', borderRadius: '4px', fontSize: '10px' }}>
+              <span className="kds-sum-count-tag" style={{ marginLeft: '10px', background: 'var(--brand)', color: '#111827', padding: '2px 8px', borderRadius: '4px', fontSize: '10px' }}>
                 发现 {summarizedItems.filter(sumItem => sumItem.instances.length >= 2).length} 种重复菜品
               </span>
             )}
@@ -935,16 +984,12 @@ export default function App() {
                     >
                       <div className="kds-sum-header">
                         <div className="kds-sum-title-area">
-                          <span className="kds-sum-name" title={sumItem.name}>{sumItem.name}</span>
-                          {sumItem.appliances && (
-                            <span className="kds-sum-appliances">🛠️ {sumItem.appliances}</span>
-                          )}
+                          <span className={`kds-sum-name ${sumItem.name.includes('水果拼盘') ? 'featured-dish' : ''}`} title={sumItem.name}>{sumItem.name}</span>
                         </div>
                         <span className="kds-sum-badge">×{sumItem.quantity}</span>
                       </div>
 
                       <div className="kds-sum-meta">
-                        <span className="kds-item-station-tag">{sumItem.station}工位</span>
                         <div className="kds-sum-status-pills">
                           {sumItem.pendingQuantity > 0 && <span className="kds-sum-pill-val pending">待:{sumItem.pendingQuantity}</span>}
                           {sumItem.cookingQuantity > 0 && <span className="kds-sum-pill-val cooking">做:{sumItem.cookingQuantity}</span>}
@@ -1021,7 +1066,7 @@ export default function App() {
             </div>
           ) : (
             <div className="kds-summary-empty-msg" style={{ padding: '12px', fontSize: '12px', color: '#6b7280', textAlign: 'center', background: '#f8fafc', border: '1px dashed #d1d5db', borderRadius: '6px' }}>
-              ✨ 当前所有订单无跨桌/跨单的重复菜品，各工位独立制作即可。
+              ✨ 当前所有订单无跨桌/跨单的重复菜品，按订单独立制作即可。
             </div>
           )}
         </div>
@@ -1096,8 +1141,7 @@ export default function App() {
                   <div className="kds-card-items">
                     {order.items.map(item => {
                       const isItemFinished = item.status === 'finished' || item.status === 'served';
-                      const menuItem = menu.find(m => m.id === item.menu_item_id);
-                      const appliances = menuItem ? menuItem.appliances : '';
+                      const isFeaturedItem = item.name.includes('水果拼盘');
                       return (
                         <div 
                           key={item.id} 
@@ -1112,7 +1156,7 @@ export default function App() {
 
                             return (
                               <div className="kds-item-main">
-                                <span className="kds-item-name">
+                                <span className={`kds-item-name ${isFeaturedItem ? 'featured-dish' : ''}`}>
                                   {item.name}
                                   {otherOrdersCount > 0 && (
                                     <span className="kds-duplicate-badge" title={`其它单还有 ${otherOrdersCount} 份相同的待做`}>
@@ -1128,15 +1172,7 @@ export default function App() {
                           {item.remark && <span className="kds-item-spec">{item.remark}</span>}
                           
                           <div className="kds-item-status-bar">
-                            <div style={{ display: 'flex', gap: '4px', alignItems: 'center', flexWrap: 'wrap' }}>
-                              <span className="kds-item-station-tag">{item.station}工位</span>
-                              {appliances && (
-                                <span className="kds-item-station-tag" style={{ background: 'rgba(251, 191, 36, 0.05)', color: '#fbbf24' }}>
-                                  🛠️ {appliances}
-                                </span>
-                              )}
-                            </div>
-                            <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+                            <div className="kds-item-status-actions">
                               <span className={`kds-item-status-text ${item.status}`}>
                                 {item.status === 'pending' && '待制作'}
                                 {item.status === 'cooking' && '制作中'}
@@ -1163,8 +1199,7 @@ export default function App() {
                                         完成
                                       </button>
                                       <button 
-                                        className="kds-mini-btn"
-                                        style={{ color: '#f87171' }}
+                                        className="kds-mini-btn danger-btn"
                                         onClick={() => setAbnormalModal({ orderId: order.id, itemId: item.id })}
                                       >
                                         异常
@@ -1482,6 +1517,9 @@ export default function App() {
             <tr>
               <th>菜品名称</th>
               <th>分类</th>
+              <th>价格</th>
+              <th>成本</th>
+              <th>图片</th>
               <th>分配工位</th>
               <th>标准耗时 (分钟)</th>
               <th>是否停售</th>
@@ -1492,6 +1530,38 @@ export default function App() {
               <tr key={item.id} style={{ opacity: item.active ? 1 : 0.6 }}>
                 <td style={{ fontWeight: 700 }}>{item.name}</td>
                 <td>{item.category}</td>
+                <td>
+                  <input
+                    type="number"
+                    className="form-input"
+                    style={{ width: '90px', padding: '4px 8px' }}
+                    min="0"
+                    step="0.01"
+                    value={item.price ?? 0}
+                    onChange={e => handleUpdateMenuField(item.id, 'price', e.target.value)}
+                  />
+                </td>
+                <td>
+                  <input
+                    type="number"
+                    className="form-input"
+                    style={{ width: '90px', padding: '4px 8px' }}
+                    min="0"
+                    step="0.01"
+                    value={item.cost ?? 0}
+                    onChange={e => handleUpdateMenuField(item.id, 'cost', e.target.value)}
+                  />
+                </td>
+                <td>
+                  <input
+                    type="text"
+                    className="form-input"
+                    style={{ width: '180px', padding: '4px 8px' }}
+                    value={item.image || ''}
+                    placeholder="/menu-placeholder.svg"
+                    onChange={e => handleUpdateMenuField(item.id, 'image', e.target.value)}
+                  />
+                </td>
                 <td>
                   <span className="status-indicator pending" style={{ padding: '2px 8px' }}>
                     {item.station}
@@ -1615,6 +1685,7 @@ export default function App() {
     <div className="app-container">
       {renderHeader()}
       {activeTab === 'foh' && renderFOH()}
+      {activeTab === 'queue' && renderQueue()}
       {activeTab === 'kds' && renderKDS()}
       {activeTab === 'admin' && isAdminUnlocked && renderAdmin()}
       {adminPasswordModalOpen && (

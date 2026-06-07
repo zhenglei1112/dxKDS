@@ -72,7 +72,7 @@ run('station queue ignores served items when estimating remaining work', () => {
     now
   );
 
-  assert.equal(finishTimeMinutes(updated), 8);
+  assert.equal(finishTimeMinutes(updated), 4);
 });
 
 run('station queue ignores abnormal items when estimating remaining work', () => {
@@ -104,7 +104,7 @@ run('station queue ignores abnormal items when estimating remaining work', () =>
     now
   );
 
-  assert.equal(finishTimeMinutes(updated), 8);
+  assert.equal(finishTimeMinutes(updated), 4);
 });
 
 run('order parallel ignores served and abnormal items when estimating remaining work', () => {
@@ -144,4 +144,58 @@ run('order parallel ignores served and abnormal items when estimating remaining 
   );
 
   assert.equal(finishTimeMinutes(updated), 5);
+});
+
+run('station queue pushes new orders behind existing active workload', () => {
+  const updated = calculateETA(
+    [
+      {
+        id: 'old',
+        table_no: 'A01',
+        people_count: 2,
+        created_at: '2026-06-06T11:50:00.000Z',
+        started_at: null,
+        actual_finish_at: null,
+        status: 'pending',
+        priority: 'normal',
+        items: [
+          {
+            id: 'old-long',
+            menu_item_id: 'long',
+            name: 'Long dish',
+            quantity: 1,
+            station: 'Hot',
+            status: 'pending'
+          }
+        ]
+      },
+      {
+        id: 'new',
+        table_no: 'A02',
+        people_count: 2,
+        created_at: '2026-06-06T12:00:00.000Z',
+        started_at: null,
+        actual_finish_at: null,
+        status: 'pending',
+        priority: 'normal',
+        items: [
+          {
+            id: 'new-short',
+            menu_item_id: 'short',
+            name: 'Short dish',
+            quantity: 1,
+            station: 'Hot',
+            status: 'pending'
+          }
+        ]
+      }
+    ],
+    menu,
+    stations,
+    { ...baseConfig, eta_mode: 'station_queue' },
+    now
+  );
+
+  assert.equal(finishTimeMinutes(updated[0]), 53);
+  assert.equal(finishTimeMinutes(updated[1]), 58);
 });

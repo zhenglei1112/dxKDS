@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="360" viewBox="0 0 480 360" role="img" aria-label="menu item placeholder">
+  <rect width="480" height="360" fill="#f1f1f1"/>
+  <g fill="none" stroke="#aaaaaa" stroke-linecap="round" stroke-linejoin="round" stroke-width="18">
+    <path d="M185 93v175"/>
+    <path d="M145 93v72c0 23 18 42 40 42s40-19 40-42V93"/>
+    <path d="M305 92c-35 0-63 29-63 64s28 64 63 64V92z"/>
+    <path d="M305 220v48"/>
+  </g>
+</svg>
