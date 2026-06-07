@@ -1,0 +1,20 @@
+# Dependency directories
+node_modules/
+
+# Build and temporary output
+dist/
+build/
+release/
+
+# IDE files
+.idea/
+.vscode/
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+
+# OS files
+.DS_Store
+Thumbs.db

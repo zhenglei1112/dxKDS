@@ -1,0 +1,1097 @@
+{
+  "menu": [
+    {
+      "id": "m1",
+      "name": "炸薯角",
+      "category": "小吃",
+      "station": "炸炉",
+      "base_minutes": 6,
+      "need_cooking_degree": false,
+      "remarks": [],
+      "active": true,
+      "appliances": "炸炉"
+    },
+    {
+      "id": "m2",
+      "name": "秘制酱烤鸡翅",
+      "category": "小吃",
+      "station": "微波/空炸",
+      "base_minutes": 9,
+      "need_cooking_degree": false,
+      "remarks": [],
+      "active": true,
+      "appliances": "空气炸锅"
+    },
+    {
+      "id": "m3",
+      "name": "德式烤肠拼盘",
+      "category": "小吃",
+      "station": "微波/空炸",
+      "base_minutes": 10,
+      "need_cooking_degree": false,
+      "remarks": [],
+      "active": true,
+      "appliances": "微波炉 + 空气炸锅"
+    },
+    {
+      "id": "m4",
+      "name": "熔岩爆汁烤肠",
+      "category": "小吃",
+      "station": "炸炉",
+      "base_minutes": 12,
+      "need_cooking_degree": false,
+      "remarks": [],
+      "active": true,
+      "appliances": "微波炉 + 空气炸锅 + 炸炉",
+      "note": "原表为“10分钟以上”"
+    },
+    {
+      "id": "m5",
+      "name": "水果拼盘",
+      "category": "小吃",
+      "station": "砧板配菜",
+      "base_minutes": 8,
+      "need_cooking_degree": false,
+      "remarks": [],
+      "active": true,
+      "appliances": "砧板/洗切配"
+    },
+    {
+      "id": "m6",
+      "name": "小吃拼盘",
+      "category": "小吃",
+      "station": "炸炉",
+      "base_minutes": 10,
+      "need_cooking_degree": false,
+      "remarks": [],
+      "active": true,
+      "appliances": "空气炸锅 + 炸炉 + 配菜"
+    },
+    {
+      "id": "m7",
+      "name": "原味华夫饼",
+      "category": "华夫饼",
+      "station": "华夫饼机",
+      "base_minutes": 6,
+      "need_cooking_degree": false,
+      "remarks": [],
+      "active": true,
+      "appliances": "华夫饼机"
+    },
+    {
+      "id": "m8",
+      "name": "冰激凌华夫饼",
+      "category": "华夫饼",
+      "station": "华夫饼机",
+      "base_minutes": 6,
+      "need_cooking_degree": false,
+      "remarks": [],
+      "active": true,
+      "appliances": "华夫饼机"
+    },
+    {
+      "id": "m9",
+      "name": "蜂蜜面包",
+      "category": "面包/三明治",
+      "station": "烤箱",
+      "base_minutes": 8,
+      "need_cooking_degree": false,
+      "remarks": [],
+      "active": true,
+      "appliances": "烤箱"
+    },
+    {
+      "id": "m10",
+      "name": "金枪鱼三明治",
+      "category": "面包/三明治",
+      "station": "砧板配菜",
+      "base_minutes": 6,
+      "need_cooking_degree": false,
+      "remarks": [],
+      "active": true,
+      "appliances": "烤箱 + 砧板 + 摆盘"
+    },
+    {
+      "id": "m11",
+      "name": "雪顶面包",
+      "category": "面包/三明治",
+      "station": "烤箱",
+      "base_minutes": 9,
+      "need_cooking_degree": false,
+      "remarks": [],
+      "active": true,
+      "appliances": "烤箱"
+    },
+    {
+      "id": "m12",
+      "name": "帝星和牛汉堡",
+      "category": "面包/三明治",
+      "station": "灶台",
+      "base_minutes": 12,
+      "need_cooking_degree": false,
+      "remarks": [],
+      "active": true,
+      "appliances": "灶台 + 烤箱 + 炸炉 + 砧板/洗切配",
+      "note": "原表为“10分钟以上”"
+    },
+    {
+      "id": "m13",
+      "name": "黑松露配杂菌培根奶油意面",
+      "category": "意面",
+      "station": "灶台",
+      "base_minutes": 12,
+      "need_cooking_degree": false,
+      "remarks": [],
+      "active": true,
+      "appliances": "灶台",
+      "note": "原表为“10分钟以上”"
+    },
+    {
+      "id": "m14",
+      "name": "黑胡椒牛柳意面",
+      "category": "意面",
+      "station": "灶台",
+      "base_minutes": 8,
+      "need_cooking_degree": false,
+      "remarks": [],
+      "active": true,
+      "appliances": "灶台"
+    },
+    {
+      "id": "m15",
+      "name": "香煎龙利鱼鲜虾奶油意面",
+      "category": "意面",
+      "station": "灶台",
+      "base_minutes": 12,
+      "need_cooking_degree": false,
+      "remarks": [],
+      "active": true,
+      "appliances": "灶台 + 炸炉",
+      "note": "原表为“10分钟以上”"
+    },
+    {
+      "id": "m16",
+      "name": "烤牛肉意面",
+      "category": "意面",
+      "station": "灶台",
+      "base_minutes": 6,
+      "need_cooking_degree": false,
+      "remarks": [],
+      "active": true,
+      "appliances": "灶台 + 微波炉"
+    },
+    {
+      "id": "m17",
+      "name": "肉酱番茄意面",
+      "category": "意面",
+      "station": "灶台",
+      "base_minutes": 8,
+      "need_cooking_degree": false,
+      "remarks": [],
+      "active": true,
+      "appliances": "灶台"
+    },
+    {
+      "id": "m18",
+      "name": "海鲜意面",
+      "category": "意面",
+      "station": "灶台",
+      "base_minutes": 10,
+      "need_cooking_degree": false,
+      "remarks": [],
+      "active": true,
+      "appliances": "灶台",
+      "note": "原表缺失，按意面类预估"
+    },
+    {
+      "id": "m19",
+      "name": "黑松露蘑菇烩饭",
+      "category": "米饭",
+      "station": "灶台",
+      "base_minutes": 10,
+      "need_cooking_degree": false,
+      "remarks": [],
+      "active": true,
+      "appliances": "灶台",
+      "note": "原表缺失，按烩饭类预估"
+    },
+    {
+      "id": "m20",
+      "name": "酱牛肋山药烩饭",
+      "category": "米饭",
+      "station": "灶台",
+      "base_minutes": 10,
+      "need_cooking_degree": false,
+      "remarks": [],
+      "active": true,
+      "appliances": "灶台"
+    },
+    {
+      "id": "m21",
+      "name": "鲍鱼照烧鸡扒饭",
+      "category": "米饭",
+      "station": "灶台",
+      "base_minutes": 8,
+      "need_cooking_degree": false,
+      "remarks": [],
+      "active": true,
+      "appliances": "灶台 + 炸炉 + 配盘"
+    },
+    {
+      "id": "m22",
+      "name": "咖喱虾仁炒饭",
+      "category": "米饭",
+      "station": "灶台",
+      "base_minutes": 10,
+      "need_cooking_degree": false,
+      "remarks": [],
+      "active": true,
+      "appliances": "灶台"
+    },
+    {
+      "id": "m23",
+      "name": "照烧谷饲牛肋条饭",
+      "category": "米饭",
+      "station": "灶台",
+      "base_minutes": 8,
+      "need_cooking_degree": false,
+      "remarks": [],
+      "active": true,
+      "appliances": "灶台 + 配盘"
+    },
+    {
+      "id": "m24",
+      "name": "辣番茄猪颈饭",
+      "category": "米饭",
+      "station": "灶台",
+      "base_minutes": 10,
+      "need_cooking_degree": false,
+      "remarks": [],
+      "active": true,
+      "appliances": "灶台 + 配盘",
+      "note": "原表缺失，按盖饭类预估"
+    },
+    {
+      "id": "m25",
+      "name": "照烧鸡扒配时蔬沙拉",
+      "category": "沙拉",
+      "station": "砧板配菜",
+      "base_minutes": 8,
+      "need_cooking_degree": false,
+      "remarks": [],
+      "active": true,
+      "appliances": "炸炉 + 砧板/洗切配"
+    },
+    {
+      "id": "m26",
+      "name": "芥子酱鲜虾杏仁藜麦沙拉",
+      "category": "沙拉",
+      "station": "砧板配菜",
+      "base_minutes": 10,
+      "need_cooking_degree": false,
+      "remarks": [],
+      "active": true,
+      "appliances": "微波炉 + 灶台 + 砧板/洗切配"
+    },
+    {
+      "id": "m27",
+      "name": "蒂莎Delicious沙拉",
+      "category": "沙拉",
+      "station": "砧板配菜",
+      "base_minutes": 8,
+      "need_cooking_degree": false,
+      "remarks": [],
+      "active": true,
+      "appliances": "炸炉 + 砧板/洗切配"
+    },
+    {
+      "id": "m28",
+      "name": "薯香水果披萨",
+      "category": "披萨",
+      "station": "烤箱",
+      "base_minutes": 20,
+      "need_cooking_degree": false,
+      "remarks": [],
+      "active": true,
+      "appliances": "烤箱 + 砧板/洗切配",
+      "note": "长时菜品"
+    },
+    {
+      "id": "m29",
+      "name": "荤香烤肉披萨",
+      "category": "披萨",
+      "station": "烤箱",
+      "base_minutes": 16,
+      "need_cooking_degree": false,
+      "remarks": [],
+      "active": true,
+      "appliances": "烤箱 + 砧板/洗切配",
+      "note": "长时菜品"
+    },
+    {
+      "id": "m30",
+      "name": "榴莲披萨",
+      "category": "披萨",
+      "station": "烤箱",
+      "base_minutes": 18,
+      "need_cooking_degree": false,
+      "remarks": [],
+      "active": true,
+      "appliances": "烤箱 + 砧板/洗切配",
+      "note": "长时菜品"
+    },
+    {
+      "id": "m31",
+      "name": "精选和牛眼肉M5牛排",
+      "category": "牛排",
+      "station": "灶台",
+      "base_minutes": 25,
+      "need_cooking_degree": true,
+      "remarks": [
+        "三分熟",
+        "五分熟",
+        "七分熟",
+        "全熟"
+      ],
+      "active": true,
+      "appliances": "灶台 + 烤箱 + 炸炉 + 砧板/切配",
+      "note": "原表为“20分钟以上”"
+    },
+    {
+      "id": "m32",
+      "name": "黄油煎口蘑",
+      "category": "热菜",
+      "station": "灶台",
+      "base_minutes": 10,
+      "need_cooking_degree": false,
+      "remarks": [],
+      "active": true,
+      "appliances": "灶台"
+    },
+    {
+      "id": "m33",
+      "name": "牛肉干香酥椒",
+      "category": "热菜",
+      "station": "炸炉",
+      "base_minutes": 7,
+      "need_cooking_degree": false,
+      "remarks": [],
+      "active": true,
+      "appliances": "炸炉 + 灶台"
+    },
+    {
+      "id": "m34",
+      "name": "雪花牛肉干",
+      "category": "热菜",
+      "station": "炸炉",
+      "base_minutes": 6,
+      "need_cooking_degree": false,
+      "remarks": [],
+      "active": true,
+      "appliances": "炸炉 + 灶台"
+    },
+    {
+      "id": "m35",
+      "name": "匈牙利番茄烩牛肉",
+      "category": "热菜",
+      "station": "灶台",
+      "base_minutes": 12,
+      "need_cooking_degree": false,
+      "remarks": [],
+      "active": true,
+      "appliances": "炸炉 + 灶台 + 烤箱",
+      "note": "原表为“10分钟以上”"
+    },
+    {
+      "id": "m36",
+      "name": "香茅焗海虾",
+      "category": "热菜",
+      "station": "炸炉",
+      "base_minutes": 6,
+      "need_cooking_degree": false,
+      "remarks": [],
+      "active": true,
+      "appliances": "炸炉 + 灶台"
+    },
+    {
+      "id": "m37",
+      "name": "炙烤带骨牛肋排",
+      "category": "热菜",
+      "station": "烤箱",
+      "base_minutes": 15,
+      "need_cooking_degree": false,
+      "remarks": [],
+      "active": true,
+      "appliances": "微波炉 + 烤箱 + 砧板/洗切配"
+    },
+    {
+      "id": "m38",
+      "name": "泰式冬阴功咖喱鸡",
+      "category": "热菜",
+      "station": "灶台",
+      "base_minutes": 12,
+      "need_cooking_degree": false,
+      "remarks": [],
+      "active": true,
+      "appliances": "灶台",
+      "note": "原表缺失，按热菜类咖喱菜品预估"
+    },
+    {
+      "id": "m39",
+      "name": "黑松露蒜香奶油虾",
+      "category": "热菜",
+      "station": "灶台",
+      "base_minutes": 10,
+      "need_cooking_degree": false,
+      "remarks": [],
+      "active": true,
+      "appliances": "灶台"
+    },
+    {
+      "id": "m40",
+      "name": "烧椒海鲈鱼",
+      "category": "热菜",
+      "station": "烤箱",
+      "base_minutes": 30,
+      "need_cooking_degree": false,
+      "remarks": [],
+      "active": true,
+      "appliances": "烤箱 + 灶台 + 砧板/洗切配 + 配盘",
+      "note": "长时菜品"
+    },
+    {
+      "id": "m41",
+      "name": "肉酱芝士薯条",
+      "category": "热菜",
+      "station": "炸炉",
+      "base_minutes": 7,
+      "need_cooking_degree": false,
+      "remarks": [],
+      "active": true,
+      "appliances": "炸炉 + 灶台 + 配盘"
+    },
+    {
+      "id": "m42",
+      "name": "番茄炖苏格兰蛋",
+      "category": "热菜",
+      "station": "炸炉",
+      "base_minutes": 25,
+      "need_cooking_degree": false,
+      "remarks": [],
+      "active": true,
+      "appliances": "炸炉 + 灶台",
+      "note": "原表为“20分钟以上”"
+    },
+    {
+      "id": "m43",
+      "name": "苏格兰蛋色拉",
+      "category": "热菜",
+      "station": "砧板配菜",
+      "base_minutes": 10,
+      "need_cooking_degree": false,
+      "remarks": [],
+      "active": true,
+      "appliances": "炸炉 + 砧板/洗切配"
+    },
+    {
+      "id": "m44",
+      "name": "小份酸黄瓜",
+      "category": "其它",
+      "station": "砧板配菜",
+      "base_minutes": 1,
+      "need_cooking_degree": false,
+      "remarks": [],
+      "active": true,
+      "appliances": "砧板",
+      "note": "快出餐"
+    },
+    {
+      "id": "m45",
+      "name": "清香米饭",
+      "category": "其它",
+      "station": "备餐",
+      "base_minutes": 1,
+      "need_cooking_degree": false,
+      "remarks": [],
+      "active": true,
+      "appliances": "备餐/盛饭",
+      "note": "原表工具缺失，按成品盛饭预估"
+    }
+  ],
+  "kitchen_stations": [
+    {
+      "id": "s1",
+      "name": "灶台",
+      "capacity": 2
+    },
+    {
+      "id": "s2",
+      "name": "炸炉",
+      "capacity": 3
+    },
+    {
+      "id": "s3",
+      "name": "烤箱",
+      "capacity": 3
+    },
+    {
+      "id": "s4",
+      "name": "砧板配菜",
+      "capacity": 2
+    },
+    {
+      "id": "s5",
+      "name": "微波/空炸",
+      "capacity": 2
+    },
+    {
+      "id": "s6",
+      "name": "华夫饼机",
+      "capacity": 1
+    },
+    {
+      "id": "s7",
+      "name": "备餐",
+      "capacity": 3
+    }
+  ],
+  "config": {
+    "busy_mode": "idle",
+    "eta_mode": "station_queue",
+    "busy_factors": {
+      "idle": 0.8,
+      "normal": 1,
+      "busy": 1.25,
+      "peak": 1.5
+    },
+    "parallel_coefs": {
+      "idle": 0.2,
+      "normal": 0.3,
+      "busy": 0.4,
+      "peak": 0.5
+    },
+    "buffer_minutes": 3
+  },
+  "orders": [
+    {
+      "id": "1001",
+      "table_no": "A01",
+      "people_count": 2,
+      "created_at": "2026-06-06T10:00:51.750Z",
+      "started_at": "2026-06-06T10:35:57.824Z",
+      "actual_finish_at": "2026-06-06T10:36:17.818Z",
+      "status": "served",
+      "priority": "normal",
+      "remark": "",
+      "items": [
+        {
+          "id": "item_1780740051750_0",
+          "menu_item_id": "m3",
+          "name": "德式烤肠拼盘",
+          "quantity": 1,
+          "station": "微波/空炸",
+          "estimated_minutes": 10,
+          "status": "finished",
+          "remark": "",
+          "started_at": "2026-06-06T10:35:57.824Z",
+          "finished_at": "2026-06-06T10:36:17.818Z"
+        },
+        {
+          "id": "item_1780740051750_1",
+          "menu_item_id": "m4",
+          "name": "熔岩爆汁烤肠",
+          "quantity": 1,
+          "station": "炸炉",
+          "estimated_minutes": 12,
+          "status": "finished",
+          "remark": "",
+          "started_at": "2026-06-06T10:35:57.824Z",
+          "finished_at": "2026-06-06T10:36:17.818Z"
+        },
+        {
+          "id": "item_1780740051750_2",
+          "menu_item_id": "m5",
+          "name": "水果拼盘",
+          "quantity": 1,
+          "station": "砧板配菜",
+          "estimated_minutes": 8,
+          "status": "finished",
+          "remark": "",
+          "started_at": "2026-06-06T10:35:57.824Z",
+          "finished_at": "2026-06-06T10:36:17.818Z"
+        },
+        {
+          "id": "item_1780740051750_3",
+          "menu_item_id": "m11",
+          "name": "雪顶面包",
+          "quantity": 1,
+          "station": "烤箱",
+          "estimated_minutes": 9,
+          "status": "finished",
+          "remark": "",
+          "started_at": "2026-06-06T10:35:57.824Z",
+          "finished_at": "2026-06-06T10:36:17.818Z"
+        },
+        {
+          "id": "item_1780740051750_4",
+          "menu_item_id": "m10",
+          "name": "金枪鱼三明治",
+          "quantity": 1,
+          "station": "砧板配菜",
+          "estimated_minutes": 6,
+          "status": "finished",
+          "remark": "",
+          "started_at": "2026-06-06T10:35:57.824Z",
+          "finished_at": "2026-06-06T10:36:17.818Z"
+        }
+      ],
+      "estimated_finish_at": "2026-06-06T10:36:17.820Z"
+    },
+    {
+      "id": "1002",
+      "table_no": "A04",
+      "people_count": 3,
+      "created_at": "2026-06-06T10:01:05.375Z",
+      "started_at": "2026-06-06T10:18:17.147Z",
+      "actual_finish_at": "2026-06-06T10:35:54.963Z",
+      "status": "served",
+      "priority": "normal",
+      "remark": "",
+      "items": [
+        {
+          "id": "item_1780740065375_0",
+          "menu_item_id": "m27",
+          "name": "蒂莎Delicious沙拉",
+          "quantity": 1,
+          "station": "砧板配菜",
+          "estimated_minutes": 8,
+          "status": "finished",
+          "remark": "",
+          "started_at": "2026-06-06T10:18:17.147Z",
+          "finished_at": "2026-06-06T10:18:30.424Z"
+        },
+        {
+          "id": "item_1780740065375_1",
+          "menu_item_id": "m28",
+          "name": "薯香水果披萨",
+          "quantity": 1,
+          "station": "烤箱",
+          "estimated_minutes": 20,
+          "status": "finished",
+          "remark": "",
+          "finished_at": "2026-06-06T10:35:54.963Z"
+        },
+        {
+          "id": "item_1780740065375_2",
+          "menu_item_id": "m29",
+          "name": "荤香烤肉披萨",
+          "quantity": 1,
+          "station": "烤箱",
+          "estimated_minutes": 16,
+          "status": "finished",
+          "remark": "",
+          "finished_at": "2026-06-06T10:35:54.963Z"
+        },
+        {
+          "id": "item_1780740065375_3",
+          "menu_item_id": "m30",
+          "name": "榴莲披萨",
+          "quantity": 1,
+          "station": "烤箱",
+          "estimated_minutes": 18,
+          "status": "finished",
+          "remark": "",
+          "finished_at": "2026-06-06T10:35:54.963Z"
+        },
+        {
+          "id": "item_1780740065375_4",
+          "menu_item_id": "m22",
+          "name": "咖喱虾仁炒饭",
+          "quantity": 1,
+          "station": "灶台",
+          "estimated_minutes": 10,
+          "status": "finished",
+          "remark": "",
+          "finished_at": "2026-06-06T10:35:54.963Z"
+        }
+      ],
+      "estimated_finish_at": "2026-06-06T10:35:57.825Z"
+    },
+    {
+      "id": "1003",
+      "table_no": "005",
+      "people_count": 2,
+      "created_at": "2026-06-06T10:01:17.500Z",
+      "started_at": "2026-06-06T10:36:28.963Z",
+      "actual_finish_at": "2026-06-06T10:38:22.923Z",
+      "status": "served",
+      "priority": "normal",
+      "remark": "",
+      "items": [
+        {
+          "id": "item_1780740077500_0",
+          "menu_item_id": "m38",
+          "name": "泰式冬阴功咖喱鸡",
+          "quantity": 1,
+          "station": "灶台",
+          "estimated_minutes": 12,
+          "status": "served",
+          "remark": "",
+          "started_at": "2026-06-06T10:36:28.963Z",
+          "finished_at": "2026-06-06T10:38:03.734Z",
+          "served_at": "2026-06-06T11:46:15.595Z"
+        },
+        {
+          "id": "item_1780740077500_1",
+          "menu_item_id": "m37",
+          "name": "炙烤带骨牛肋排",
+          "quantity": 1,
+          "station": "烤箱",
+          "estimated_minutes": 15,
+          "status": "served",
+          "remark": "",
+          "started_at": "2026-06-06T10:36:28.963Z",
+          "finished_at": "2026-06-06T10:38:03.734Z",
+          "served_at": "2026-06-06T11:46:18.230Z"
+        },
+        {
+          "id": "item_1780740077500_2",
+          "menu_item_id": "m31",
+          "name": "精选和牛眼肉M5牛排",
+          "quantity": 1,
+          "station": "灶台",
+          "estimated_minutes": 25,
+          "status": "served",
+          "remark": "七分熟 / ",
+          "started_at": "2026-06-06T10:36:28.963Z",
+          "finished_at": "2026-06-06T10:38:03.734Z",
+          "served_at": "2026-06-06T11:46:23.373Z"
+        },
+        {
+          "id": "item_1780740077500_3",
+          "menu_item_id": "m32",
+          "name": "黄油煎口蘑",
+          "quantity": 1,
+          "station": "灶台",
+          "estimated_minutes": 10,
+          "status": "served",
+          "remark": "",
+          "started_at": "2026-06-06T10:36:28.963Z",
+          "finished_at": "2026-06-06T10:38:03.734Z",
+          "served_at": "2026-06-06T11:46:22.216Z"
+        }
+      ],
+      "estimated_finish_at": "2026-06-06T11:58:10.217Z"
+    },
+    {
+      "id": "1004",
+      "table_no": "A01",
+      "people_count": 2,
+      "created_at": "2026-06-06T10:12:48.507Z",
+      "started_at": "2026-06-06T10:15:23.902Z",
+      "actual_finish_at": "2026-06-06T10:15:43.437Z",
+      "status": "served",
+      "priority": "normal",
+      "remark": "",
+      "items": [
+        {
+          "id": "item_1780740768507_0",
+          "menu_item_id": "m27",
+          "name": "蒂莎Delicious沙拉",
+          "quantity": 2,
+          "station": "砧板配菜",
+          "estimated_minutes": 8,
+          "status": "finished",
+          "remark": "no cheese",
+          "started_at": "2026-06-06T10:15:23.902Z",
+          "finished_at": "2026-06-06T10:15:43.437Z"
+        }
+      ],
+      "estimated_finish_at": "2026-06-06T10:36:04.412Z"
+    },
+    {
+      "id": "1005",
+      "table_no": "A02",
+      "people_count": 2,
+      "created_at": "2026-06-06T10:13:09.987Z",
+      "started_at": "2026-06-06T10:15:29.585Z",
+      "actual_finish_at": "2026-06-06T10:15:49.205Z",
+      "status": "served",
+      "priority": "normal",
+      "remark": "",
+      "items": [
+        {
+          "id": "item_1780740789987_0",
+          "menu_item_id": "m27",
+          "name": "蒂莎Delicious沙拉",
+          "quantity": 1,
+          "station": "砧板配菜",
+          "estimated_minutes": 8,
+          "status": "finished",
+          "remark": "",
+          "started_at": "2026-06-06T10:15:29.585Z",
+          "finished_at": "2026-06-06T10:15:49.205Z"
+        }
+      ],
+      "estimated_finish_at": "2026-06-06T10:36:05.570Z"
+    },
+    {
+      "id": "1006",
+      "table_no": "A03",
+      "people_count": 2,
+      "created_at": "2026-06-06T10:13:34.885Z",
+      "started_at": "2026-06-06T10:15:35.558Z",
+      "actual_finish_at": "2026-06-06T10:15:57.348Z",
+      "status": "served",
+      "priority": "normal",
+      "remark": "",
+      "items": [
+        {
+          "id": "item_1780740814885_0",
+          "menu_item_id": "m27",
+          "name": "蒂莎Delicious沙拉",
+          "quantity": 1,
+          "station": "砧板配菜",
+          "estimated_minutes": 8,
+          "status": "finished",
+          "remark": "more sauce",
+          "started_at": "2026-06-06T10:15:35.558Z",
+          "finished_at": "2026-06-06T10:15:57.348Z"
+        }
+      ],
+      "estimated_finish_at": "2026-06-06T10:36:06.333Z"
+    },
+    {
+      "id": "1007",
+      "table_no": "A04",
+      "people_count": 2,
+      "created_at": "2026-06-06T10:17:14.795Z",
+      "started_at": "2026-06-06T10:18:17.147Z",
+      "actual_finish_at": "2026-06-06T10:18:30.424Z",
+      "status": "served",
+      "priority": "normal",
+      "remark": "",
+      "items": [
+        {
+          "id": "item_1780741034795_0",
+          "menu_item_id": "m27",
+          "name": "蒂莎Delicious沙拉",
+          "quantity": 1,
+          "station": "砧板配菜",
+          "estimated_minutes": 8,
+          "status": "finished",
+          "remark": "",
+          "started_at": "2026-06-06T10:18:17.147Z",
+          "finished_at": "2026-06-06T10:18:30.424Z"
+        }
+      ],
+      "estimated_finish_at": "2026-06-06T10:36:07.058Z"
+    },
+    {
+      "id": "1008",
+      "table_no": "A05",
+      "people_count": 2,
+      "created_at": "2026-06-06T10:17:50.391Z",
+      "started_at": "2026-06-06T10:18:17.147Z",
+      "actual_finish_at": "2026-06-06T10:18:30.424Z",
+      "status": "served",
+      "priority": "normal",
+      "remark": "",
+      "items": [
+        {
+          "id": "item_1780741070391_0",
+          "menu_item_id": "m27",
+          "name": "蒂莎Delicious沙拉",
+          "quantity": 2,
+          "station": "砧板配菜",
+          "estimated_minutes": 8,
+          "status": "finished",
+          "remark": "",
+          "started_at": "2026-06-06T10:18:17.147Z",
+          "finished_at": "2026-06-06T10:18:30.424Z"
+        }
+      ],
+      "estimated_finish_at": "2026-06-06T10:36:07.793Z"
+    },
+    {
+      "id": "1009",
+      "table_no": "A01",
+      "people_count": 2,
+      "created_at": "2026-06-06T10:24:49.823Z",
+      "started_at": "2026-06-06T10:26:22.506Z",
+      "actual_finish_at": "2026-06-06T10:35:56.336Z",
+      "status": "served",
+      "priority": "normal",
+      "remark": "",
+      "items": [
+        {
+          "id": "item_1780741489823_0",
+          "menu_item_id": "m25",
+          "name": "照烧鸡扒配时蔬沙拉",
+          "quantity": 1,
+          "station": "砧板配菜",
+          "estimated_minutes": 8,
+          "status": "finished",
+          "remark": "",
+          "finished_at": "2026-06-06T10:35:56.336Z"
+        },
+        {
+          "id": "item_1780741489823_1",
+          "menu_item_id": "m5",
+          "name": "水果拼盘",
+          "quantity": 1,
+          "station": "砧板配菜",
+          "estimated_minutes": 8,
+          "status": "finished",
+          "remark": "",
+          "started_at": "2026-06-06T10:26:22.506Z",
+          "finished_at": "2026-06-06T10:35:56.336Z"
+        }
+      ],
+      "estimated_finish_at": "2026-06-06T10:36:08.518Z"
+    },
+    {
+      "id": "1010",
+      "table_no": "A02",
+      "people_count": 2,
+      "created_at": "2026-06-06T10:25:05.674Z",
+      "started_at": "2026-06-06T10:36:51.054Z",
+      "actual_finish_at": "2026-06-06T11:52:45.956Z",
+      "status": "served",
+      "priority": "normal",
+      "remark": "",
+      "items": [
+        {
+          "id": "item_1780741505674_0",
+          "menu_item_id": "m5",
+          "name": "水果拼盘",
+          "quantity": 1,
+          "station": "砧板配菜",
+          "estimated_minutes": 8,
+          "status": "finished",
+          "remark": "",
+          "started_at": "2026-06-06T10:36:51.054Z",
+          "finished_at": "2026-06-06T11:52:45.956Z"
+        }
+      ],
+      "estimated_finish_at": "2026-06-06T11:52:45.958Z"
+    },
+    {
+      "id": "1011",
+      "table_no": "A03",
+      "people_count": 2,
+      "created_at": "2026-06-06T10:25:21.867Z",
+      "started_at": "2026-06-06T12:24:00.412Z",
+      "actual_finish_at": null,
+      "status": "cooking",
+      "priority": "normal",
+      "remark": "",
+      "items": [
+        {
+          "id": "item_1780741521867_0",
+          "menu_item_id": "m5",
+          "name": "水果拼盘",
+          "quantity": 1,
+          "station": "砧板配菜",
+          "estimated_minutes": 8,
+          "status": "cooking",
+          "remark": "",
+          "started_at": "2026-06-06T12:24:00.412Z"
+        }
+      ],
+      "estimated_finish_at": "2026-06-06T12:30:12.412Z"
+    },
+    {
+      "id": "1012",
+      "table_no": "111",
+      "people_count": 2,
+      "created_at": "2026-06-06T10:29:21.333Z",
+      "started_at": "2026-06-06T10:36:51.068Z",
+      "actual_finish_at": "2026-06-06T11:36:57.088Z",
+      "status": "served",
+      "priority": "normal",
+      "remark": "",
+      "items": [
+        {
+          "id": "item_1780741761333_0",
+          "menu_item_id": "m1",
+          "name": "炸薯角",
+          "quantity": 1,
+          "station": "炸炉",
+          "estimated_minutes": 6,
+          "status": "served",
+          "remark": "",
+          "started_at": "2026-06-06T10:36:51.068Z",
+          "finished_at": "2026-06-06T11:36:57.088Z",
+          "served_at": "2026-06-06T11:37:22.898Z"
+        },
+        {
+          "id": "item_1780741761333_1",
+          "menu_item_id": "m2",
+          "name": "秘制酱烤鸡翅",
+          "quantity": 1,
+          "station": "微波/空炸",
+          "estimated_minutes": 9,
+          "status": "served",
+          "remark": "",
+          "started_at": "2026-06-06T10:36:51.068Z",
+          "finished_at": "2026-06-06T10:51:36.158Z",
+          "served_at": "2026-06-06T11:37:21.242Z"
+        },
+        {
+          "id": "item_1780741761333_2",
+          "menu_item_id": "m3",
+          "name": "德式烤肠拼盘",
+          "quantity": 1,
+          "station": "微波/空炸",
+          "estimated_minutes": 10,
+          "status": "served",
+          "remark": "",
+          "started_at": "2026-06-06T10:36:51.068Z",
+          "finished_at": "2026-06-06T11:36:57.088Z",
+          "served_at": "2026-06-06T11:37:14.731Z"
+        }
+      ],
+      "estimated_finish_at": "2026-06-06T11:47:57.245Z"
+    },
+    {
+      "id": "1013",
+      "table_no": "A06",
+      "people_count": 22,
+      "created_at": "2026-06-06T10:58:05.809Z",
+      "started_at": "2026-06-06T10:58:44.923Z",
+      "actual_finish_at": "2026-06-06T10:59:43.121Z",
+      "status": "served",
+      "priority": "normal",
+      "remark": "Classic Caesar Salad",
+      "items": [
+        {
+          "id": "item_1780743485809_0",
+          "menu_item_id": "m5",
+          "name": "水果拼盘",
+          "quantity": 1,
+          "station": "砧板配菜",
+          "estimated_minutes": 8,
+          "status": "finished",
+          "remark": "",
+          "started_at": "2026-06-06T10:59:37.429Z",
+          "finished_at": "2026-06-06T10:59:43.121Z"
+        },
+        {
+          "id": "item_1780743485809_1",
+          "menu_item_id": "m27",
+          "name": "蒂莎Delicious沙拉",
+          "quantity": 1,
+          "station": "砧板配菜",
+          "estimated_minutes": 8,
+          "status": "finished",
+          "remark": "",
+          "started_at": "2026-06-06T10:58:44.923Z",
+          "finished_at": "2026-06-06T10:58:50.886Z",
+          "served_at": "2026-06-06T10:59:16.751Z"
+        }
+      ],
+      "estimated_finish_at": "2026-06-06T11:56:47.375Z"
+    }
+  ]
+}
