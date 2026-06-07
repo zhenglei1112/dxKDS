@@ -1846,6 +1846,208 @@ body {
   border-color: var(--brand);
 }
 
+.admin-order-tools {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.admin-order-tools .form-input {
+  min-height: 38px;
+}
+
+.admin-order-search {
+  width: 260px;
+}
+
+.admin-order-list {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.admin-order-card {
+  border: 1px solid #e2e8f0;
+  border-radius: var(--radius-md);
+  background: #ffffff;
+  overflow: hidden;
+  box-shadow: 0 8px 22px rgba(15, 23, 42, 0.04);
+}
+
+.admin-order-head {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  align-items: flex-start;
+  padding: 14px 16px;
+  background: #fbfdff;
+  border-bottom: 1px solid #eef2f7;
+}
+
+.admin-order-head-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex: 0 0 auto;
+}
+
+.admin-order-head-actions .suggest-btn {
+  min-height: 32px;
+  padding: 6px 12px;
+  white-space: nowrap;
+}
+
+.admin-order-title {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  font-size: 20px;
+  font-weight: 900;
+  color: #0f172a;
+}
+
+.admin-order-id,
+.admin-order-sub {
+  color: #64748b;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.admin-order-metrics {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 1px;
+  background: #e2e8f0;
+}
+
+.admin-order-metrics div {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 10px 12px;
+  background: #ffffff;
+}
+
+.admin-order-metrics span {
+  color: #64748b;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.admin-order-metrics strong {
+  color: #0f172a;
+  font-size: 13px;
+  font-weight: 800;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.admin-order-note {
+  margin: 12px 16px;
+  border: 1px solid #fde68a;
+  border-radius: 6px;
+  background: #fffbeb;
+  color: #92400e;
+  padding: 8px 10px;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.admin-order-detail {
+  border-top: 1px solid #eef2f7;
+  background: #fbfdff;
+}
+
+.admin-order-detail-title {
+  padding: 10px 12px 0;
+  color: #0f172a;
+  font-size: 13px;
+  font-weight: 900;
+}
+
+.admin-order-items {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 8px;
+  padding: 10px 12px 12px;
+}
+
+.admin-order-item {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+  padding: 10px;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  background: #ffffff;
+}
+
+.admin-order-item:last-child {
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.admin-order-item strong {
+  display: block;
+  color: #0f172a;
+  font-size: 14px;
+  font-weight: 900;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.admin-order-item span,
+.admin-order-item em,
+.admin-order-item small {
+  display: block;
+  margin-top: 3px;
+  color: #64748b;
+  font-size: 11px;
+  font-style: normal;
+  font-weight: 700;
+}
+
+.admin-order-item em {
+  color: #92400e;
+}
+
+.admin-order-item em.danger {
+  color: #b91c1c;
+}
+
+.admin-order-item-times {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 5px 6px;
+  align-items: center;
+  justify-items: start;
+  border-top: 1px solid #eef2f7;
+  padding-top: 8px;
+}
+
+.admin-order-item-times .status-indicator {
+  grid-row: span 2;
+  align-self: start;
+}
+
+.admin-order-item-times small {
+  margin: 0;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+@media (max-width: 1200px) {
+  .admin-order-metrics {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+}
+
 /* Config panel form inside admin */
 .config-grid {
   display: grid;
@@ -1869,6 +2071,65 @@ body {
   color: #0f172a;
   border-bottom: 1px solid #e2e8f0;
   padding-bottom: 10px;
+}
+
+.eta-config-rows {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.eta-config-rows label {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  color: #0f172a;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.eta-config-rows .form-input {
+  width: 96px;
+  padding: 6px 8px;
+}
+
+.config-help {
+  border-radius: 8px;
+  background: var(--brand-tint);
+  color: #7a4f00;
+  padding: 10px 12px;
+  font-size: 12px;
+  line-height: 1.5;
+  font-weight: 700;
+}
+
+.eta-config-summary {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.eta-config-summary div {
+  border-radius: 8px;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  padding: 12px;
+}
+
+.eta-config-summary span {
+  display: block;
+  color: #64748b;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.eta-config-summary strong {
+  display: block;
+  margin-top: 4px;
+  color: #0f172a;
+  font-size: 20px;
+  font-weight: 900;
 }
 
 /* ==========================================================================

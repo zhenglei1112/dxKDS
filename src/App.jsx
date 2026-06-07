@@ -2,6 +2,17 @@ import React, { useState, useEffect, useRef } from 'react';
 
 const ADMIN_PASSWORD = '8888';
 
+const statusText = {
+  pending: '待制作',
+  cooking: '制作中',
+  part_finished: '部分完成',
+  ready: '可出餐',
+  served: '已上菜',
+  cancelled: '已取消',
+  abnormal: '异常',
+  finished: '可传菜'
+};
+
 // ==========================================
 // 辅助工具函数
 // ==========================================
@@ -38,6 +49,83 @@ function formatTimeRemaining(estimatedFinishAt, now) {
   return { text: `${min}分${sec}秒`, isOver: false };
 }
 
+function formatEtaDisplay(order, now) {
+  if (order.status === 'ready') {
+    return { label: '制作完成', text: '待传菜', isOver: false };
+  }
+  if (!order.estimated_finish_at) {
+    return { label: order.status === 'pending' ? '预计完成' : '剩余预计', text: '--', isOver: false };
+  }
+
+  if (order.status === 'pending') {
+    const estTime = new Date(order.estimated_finish_at);
+    const diffMs = estTime.getTime() - now;
+    if (diffMs <= 0) {
+      const overSec = Math.floor(Math.abs(diffMs) / 1000);
+      const min = Math.floor(overSec / 60);
+      const sec = overSec % 60;
+      return { label: '预计完成', text: `超预计 ${min}分${sec}秒`, isOver: true };
+    }
+    return {
+      label: '预计完成',
+      text: estTime.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
+      isOver: false
+    };
+  }
+
+  const data = formatTimeRemaining(order.estimated_finish_at, now);
+  return {
+    label: data.isOver ? '超时' : '剩余预计',
+    text: data.text,
+    isOver: data.isOver
+  };
+}
+
+function formatDateTime(value) {
+  if (!value) return '--';
+  const date = new Date(value);
+  if (Number.isNaN(date.getTime())) return '--';
+  return date.toLocaleString([], {
+    month: '2-digit',
+    day: '2-digit',
+    hour: '2-digit',
+    minute: '2-digit',
+    second: '2-digit'
+  });
+}
+
+function formatDuration(from, to) {
+  if (!from || !to) return '--';
+  const fromTime = new Date(from).getTime();
+  const toTime = new Date(to).getTime();
+  if (Number.isNaN(fromTime) || Number.isNaN(toTime) || toTime < fromTime) return '--';
+  const totalSeconds = Math.floor((toTime - fromTime) / 1000);
+  const min = Math.floor(totalSeconds / 60);
+  const sec = totalSeconds % 60;
+  return `${min}分${sec}秒`;
+}
+
+function getOrderFinishedAt(order) {
+  if (order.actual_finish_at) return order.actual_finish_at;
+  const itemTimes = (order.items || [])
+    .map(item => item.finished_at)
+    .filter(Boolean)
+    .map(time => new Date(time).getTime())
+    .filter(time => !Number.isNaN(time));
+  if (itemTimes.length === 0) return null;
+  return new Date(Math.max(...itemTimes)).toISOString();
+}
+
+function getOrderServedAt(order) {
+  const itemTimes = (order.items || [])
+    .map(item => item.served_at)
+    .filter(Boolean)
+    .map(time => new Date(time).getTime())
+    .filter(time => !Number.isNaN(time));
+  if (itemTimes.length === 0) return order.status === 'served' ? getOrderFinishedAt(order) : null;
+  return new Date(Math.max(...itemTimes)).toISOString();
+}
+
 // 颜色映射算法（对应不同的超时等级）
 function getETAColorClass(order, now) {
   if (order.status === 'ready') return 'eta-green';
@@ -60,7 +148,7 @@ function getETAColorClass(order, now) {
 
 export default function App() {
   const [activeTab, setActiveTab] = useState('foh'); // foh, queue, kds, admin
-  const [adminSubTab, setAdminSubTab] = useState('stats'); // stats, menu, config
+  const [adminSubTab, setAdminSubTab] = useState('stats'); // stats, orders, menu, config
   const [isAdminUnlocked, setIsAdminUnlocked] = useState(() => {
     return typeof sessionStorage !== 'undefined' && sessionStorage.getItem('adminUnlocked') === 'true';
   });
@@ -78,6 +166,9 @@ export default function App() {
 
   // 统计大盘数据
   const [stats, setStats] = useState(null);
+  const [adminOrderFilter, setAdminOrderFilter] = useState('all');
+  const [adminOrderSearch, setAdminOrderSearch] = useState('');
+  const [expandedAdminOrderId, setExpandedAdminOrderId] = useState(null);
 
   // 前厅 FOH 状态
   const [fohCategory, setFohCategory] = useState('全部');
@@ -368,20 +459,6 @@ export default function App() {
         method: 'PUT',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ [field]: field === 'price' || field === 'cost' ? Number(value) || 0 : value })
-      });
-    } catch (err) {
-      console.error(err);
-    }
-  };
-
-  const handleUpdateStationCapacity = async (stationId, val) => {
-    const capacity = parseFloat(val);
-    if (isNaN(capacity) || capacity <= 0) return;
-    try {
-      await fetch(`/api/stations/${stationId}`, {
-        method: 'PUT',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ capacity })
       });
     } catch (err) {
       console.error(err);
@@ -736,9 +813,7 @@ export default function App() {
                 {fohActiveOrders.map(order => {
                   const elapsedStr = formatTimeElapsed(order.created_at, now);
                   const isReady = order.status === 'ready';
-                  const etaData = order.estimated_finish_at
-                    ? formatTimeRemaining(order.estimated_finish_at, now)
-                    : { text: '--', isOver: false };
+                  const etaData = formatEtaDisplay(order, now);
                   const warningClass = getETAColorClass(order, now);
                   const elapsedColor = getElapsedColorClass(order.created_at, now);
 
@@ -773,7 +848,7 @@ export default function App() {
                           </span>
                         </div>
                         <div className="queue-meta-cell">
-                          <span className="queue-label">预计/剩余</span>
+                          <span className="queue-label">{etaData.label}</span>
                           <strong className={warningClass}>{etaData.text}</strong>
                         </div>
                         <div className="queue-order-actions">
@@ -924,28 +999,28 @@ export default function App() {
             {config && (
               <>
                 <div className="control-group-kds">
-                  <label>🚦 后厨繁忙度：</label>
-                  <select
+                  <label>👥 上班人数：</label>
+                  <input
+                    type="number"
                     className="kds-select"
-                    value={config.busy_mode}
-                    onChange={e => handleKdsConfigChange('busy_mode', e.target.value)}
-                  >
-                    <option value="idle">🟢 空闲 (x0.8)</option>
-                    <option value="normal">⚪ 正常 (x1.0)</option>
-                    <option value="busy">🟡 较忙 (x1.25)</option>
-                    <option value="peak">🔴 爆单 (x1.5)</option>
-                  </select>
+                    min="1"
+                    max="5"
+                    step="1"
+                    value={config.worker_count ?? 2}
+                    onChange={e => handleKdsConfigChange('worker_count', Number(e.target.value))}
+                  />
                 </div>
                 <div className="control-group-kds">
-                  <label>🔮 ETA 核心模型：</label>
-                  <select
+                  <label>⚡ 单人并行：</label>
+                  <input
+                    type="number"
                     className="kds-select"
-                    value={config.eta_mode}
-                    onChange={e => handleKdsConfigChange('eta_mode', e.target.value)}
-                  >
-                    <option value="order_parallel">订单整单并行系数</option>
-                    <option value="station_queue">后厨排队估算</option>
-                  </select>
+                    min="1"
+                    max="5"
+                    step="0.5"
+                    value={config.multitasking_factor ?? 2}
+                    onChange={e => handleKdsConfigChange('multitasking_factor', Number(e.target.value))}
+                  />
                 </div>
               </>
             )}
@@ -1082,9 +1157,7 @@ export default function App() {
           <div className="kds-grid">
             {sortedKdsOrders.map(order => {
               const elapsedStr = formatTimeElapsed(order.created_at, now);
-              const etaData = order.estimated_finish_at 
-                ? formatTimeRemaining(order.estimated_finish_at, now)
-                : { text: '--', isOver: false };
+              const etaData = formatEtaDisplay(order, now);
               
               const isRush = order.priority === 'rush';
               const isOvertime = etaData.isOver && order.status !== 'ready';
@@ -1122,7 +1195,7 @@ export default function App() {
                     </div>
                     <div className="kds-timer-group" style={{ alignItems: 'flex-end' }}>
                       <span className="kds-timer-label">
-                        {order.status === 'ready' ? '制作完成' : (etaData.isOver ? '超时' : '剩余预计')}
+                        {etaData.label}
                       </span>
                       <span 
                         className="kds-timer-value" 
@@ -1132,7 +1205,7 @@ export default function App() {
                             : (etaData.isOver ? '#ef4444' : '#fbbf24') 
                         }}
                       >
-                        {order.status === 'ready' ? '待传菜' : etaData.text}
+                        {etaData.text}
                       </span>
                     </div>
                   </div>
@@ -1326,6 +1399,12 @@ export default function App() {
             📈 出餐数据大盘
           </button>
           <button 
+            className={`admin-tab-btn ${adminSubTab === 'orders' ? 'active' : ''}`}
+            onClick={() => setAdminSubTab('orders')}
+          >
+            🧾 订单查看
+          </button>
+          <button 
             className={`admin-tab-btn ${adminSubTab === 'menu' ? 'active' : ''}`}
             onClick={() => setAdminSubTab('menu')}
           >
@@ -1342,6 +1421,7 @@ export default function App() {
         {/* 右侧主内容区 */}
         <main className="admin-content">
           {adminSubTab === 'stats' && renderAdminStats()}
+          {adminSubTab === 'orders' && renderAdminOrders()}
           {adminSubTab === 'menu' && renderAdminMenu()}
           {adminSubTab === 'config' && renderAdminConfig()}
         </main>
@@ -1504,7 +1584,159 @@ export default function App() {
     );
   };
 
-  // 4.2 菜单管理子标签
+  // 4.2 订单查看子标签
+  const renderAdminOrders = () => {
+    const search = adminOrderSearch.trim().toLowerCase();
+    const sortedOrders = [...orders].sort((a, b) => new Date(b.created_at).getTime() - new Date(a.created_at).getTime());
+    const filteredOrders = sortedOrders.filter(order => {
+      const isClosed = order.status === 'served' || order.status === 'cancelled';
+      if (adminOrderFilter === 'active' && isClosed) return false;
+      if (adminOrderFilter === 'closed' && !isClosed) return false;
+      if (adminOrderFilter !== 'all' && adminOrderFilter !== 'active' && adminOrderFilter !== 'closed' && order.status !== adminOrderFilter) return false;
+      if (!search) return true;
+      const itemText = (order.items || []).map(item => `${item.name} ${item.remark || ''}`).join(' ').toLowerCase();
+      return (
+        String(order.id).toLowerCase().includes(search) ||
+        String(order.table_no).toLowerCase().includes(search) ||
+        String(order.remark || '').toLowerCase().includes(search) ||
+        itemText.includes(search)
+      );
+    });
+
+    const servedCount = orders.filter(order => order.status === 'served').length;
+    const activeCount = orders.filter(order => order.status !== 'served' && order.status !== 'cancelled').length;
+    const cancelledCount = orders.filter(order => order.status === 'cancelled').length;
+
+    return (
+      <>
+        <div className="section-title-bar">
+          <h2 className="section-title">🧾 订单查看</h2>
+          <div className="admin-order-tools">
+            <select className="form-input" value={adminOrderFilter} onChange={e => setAdminOrderFilter(e.target.value)}>
+              <option value="all">全部订单</option>
+              <option value="active">进行中</option>
+              <option value="closed">已结束</option>
+              <option value="pending">待制作</option>
+              <option value="cooking">制作中</option>
+              <option value="part_finished">部分完成</option>
+              <option value="ready">可出餐</option>
+              <option value="served">已上菜</option>
+              <option value="cancelled">已取消</option>
+            </select>
+            <input
+              className="form-input admin-order-search"
+              value={adminOrderSearch}
+              onChange={e => setAdminOrderSearch(e.target.value)}
+              placeholder="搜索桌号、订单号、菜名、备注"
+            />
+          </div>
+        </div>
+
+        <div className="kpi-row">
+          <div className="kpi-card">
+            <span className="kpi-label">订单总数</span>
+            <span className="kpi-val">{orders.length} 单</span>
+          </div>
+          <div className="kpi-card">
+            <span className="kpi-label">进行中</span>
+            <span className="kpi-val">{activeCount} 单</span>
+          </div>
+          <div className="kpi-card">
+            <span className="kpi-label">已上菜</span>
+            <span className="kpi-val">{servedCount} 单</span>
+          </div>
+          <div className="kpi-card">
+            <span className="kpi-label">已取消</span>
+            <span className="kpi-val">{cancelledCount} 单</span>
+          </div>
+        </div>
+
+        {filteredOrders.length === 0 ? (
+          <div className="cart-empty">
+            <span className="cart-empty-icon">∅</span>
+            <span>暂无符合条件的订单</span>
+          </div>
+        ) : (
+          <div className="admin-order-list">
+            {filteredOrders.map(order => {
+              const finishedAt = getOrderFinishedAt(order);
+              const servedAt = getOrderServedAt(order);
+              const endAt = servedAt || finishedAt || (order.status === 'cancelled' ? order.updated_at : null);
+              const totalQty = (order.items || []).reduce((sum, item) => sum + (Number(item.quantity) || 1), 0);
+              const totalAmount = (order.items || []).reduce((sum, item) => {
+                const menuItem = menu.find(m => m.id === item.menu_item_id);
+                return sum + (Number(menuItem?.price || 0) * (Number(item.quantity) || 1));
+              }, 0);
+              const isExpanded = expandedAdminOrderId === order.id;
+
+              return (
+                <article key={order.id} className="admin-order-card">
+                  <div className="admin-order-head">
+                    <div>
+                      <div className="admin-order-title">
+                        <span>桌号 {order.table_no}</span>
+                        <span className="admin-order-id">#{order.id}</span>
+                      </div>
+                      <div className="admin-order-sub">
+                        {order.people_count}人 · {order.dining_type === 'takeaway' ? '打包' : '堂食'} · {totalQty} 份 · ¥{totalAmount.toFixed(2)}
+                      </div>
+                    </div>
+                    <div className="admin-order-head-actions">
+                      <span className={`status-indicator ${order.status}`}>{statusText[order.status] || order.status}</span>
+                      <button
+                        className="suggest-btn"
+                        onClick={() => setExpandedAdminOrderId(isExpanded ? null : order.id)}
+                      >
+                        {isExpanded ? '收起详情' : '查看详情'}
+                      </button>
+                    </div>
+                  </div>
+
+                  <div className="admin-order-metrics">
+                    <div><span>下单</span><strong>{formatDateTime(order.created_at)}</strong></div>
+                    <div><span>开始制作</span><strong>{formatDateTime(order.started_at)}</strong></div>
+                    <div><span>制作完成</span><strong>{formatDateTime(finishedAt)}</strong></div>
+                    <div><span>上菜</span><strong>{formatDateTime(servedAt)}</strong></div>
+                    <div><span>总用时</span><strong>{formatDuration(order.created_at, endAt || now)}</strong></div>
+                    <div><span>后厨用时</span><strong>{formatDuration(order.started_at, finishedAt)}</strong></div>
+                  </div>
+
+                  {order.remark && <div className="admin-order-note">整单备注：{order.remark}</div>}
+
+                  {isExpanded && (
+                    <div className="admin-order-detail">
+                      <div className="admin-order-detail-title">菜品制作明细</div>
+                      <div className="admin-order-items">
+                        {(order.items || []).map(item => (
+                          <div key={item.id} className="admin-order-item">
+                            <div>
+                              <strong>{item.name} ×{item.quantity}</strong>
+                              <span>{item.station} · 标时 {item.estimated_minutes || '--'} 分钟</span>
+                              {item.remark && <em>{item.remark}</em>}
+                              {item.abnormal_reason && <em className="danger">异常原因：{item.abnormal_reason}</em>}
+                            </div>
+                            <div className="admin-order-item-times">
+                              <span className={`status-indicator ${item.status}`}>{statusText[item.status] || item.status}</span>
+                              <small>制作 {formatDuration(item.started_at, item.finished_at)}</small>
+                              <small>开始 {formatDateTime(item.started_at)}</small>
+                              <small>完成 {formatDateTime(item.finished_at)}</small>
+                              <small>上菜 {formatDateTime(item.served_at)}</small>
+                            </div>
+                          </div>
+                        ))}
+                      </div>
+                    </div>
+                  )}
+                </article>
+              );
+            })}
+          </div>
+        )}
+      </>
+    );
+  };
+
+  // 4.3 菜单管理子标签
   const renderAdminMenu = () => {
     return (
       <>
@@ -1605,75 +1837,90 @@ export default function App() {
         </div>
 
         <div className="config-grid">
-          {/* 并行工位能力控制 */}
           <div className="config-card">
-            <h3 className="config-card-title">👨‍🍳 厨房各工位额定并行制作能力</h3>
-            <div style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
-              {stations.map(st => (
-                <div key={st.id} style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-                  <span style={{ fontSize: '13px', fontWeight: 600 }}>{st.name} 工位</span>
-                  <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-                    <span style={{ fontSize: '12px', color: '#64748b' }}>额定系数:</span>
-                    <input
-                      type="number"
-                      step="0.5"
-                      min="0.5"
-                      max="10"
-                      className="form-input"
-                      style={{ width: '80px', padding: '4px 8px' }}
-                      value={st.capacity}
-                      onChange={e => handleUpdateStationCapacity(st.id, e.target.value)}
-                    />
-                  </div>
-                </div>
-              ))}
-            </div>
-            <div style={{ fontSize: '11px', color: '#64748b', lineHeight: '1.4' }}>
-              💡 并行能力是工位排队计算的核心：数值越高，表示该工位同时制作多份菜品的并行效率越强，估算出的后续排队时间便会越短。
-            </div>
-          </div>
-
-          {/* ETA 繁忙度参数调节 */}
-          <div className="config-card">
-            <h3 className="config-card-title">🚦 高峰期与繁忙折算系数设定</h3>
-            <div style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
-              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-                <span style={{ fontSize: '13px', fontWeight: 600 }}>出餐摆盘缓冲时长 (分钟)</span>
+            <h3 className="config-card-title">👥 文档版全员调度参数</h3>
+            <div className="eta-config-rows">
+              <label>
+                <span>上班人数 W</span>
                 <input
                   type="number"
                   className="form-input"
-                  style={{ width: '80px', padding: '4px 8px' }}
+                  min="1"
+                  max="5"
+                  step="1"
+                  value={config.worker_count ?? 2}
+                  onChange={e => handleKdsConfigChange('worker_count', Number(e.target.value))}
+                />
+              </label>
+              <label>
+                <span>单人并行系数 M</span>
+                <input
+                  type="number"
+                  className="form-input"
+                  min="1"
+                  max="5"
+                  step="0.5"
+                  value={config.multitasking_factor ?? 2}
+                  onChange={e => handleKdsConfigChange('multitasking_factor', Number(e.target.value))}
+                />
+              </label>
+              <label>
+                <span>全局缓冲 B (分钟)</span>
+                <input
+                  type="number"
+                  className="form-input"
                   min="0"
-                  value={config.buffer_minutes}
+                  max="30"
+                  step="0.5"
+                  value={config.buffer_minutes ?? 1.5}
                   onChange={e => handleKdsConfigChange('buffer_minutes', Number(e.target.value))}
                 />
-              </div>
+              </label>
+            </div>
+            <div className="config-help">
+              总虚拟槽位 = 上班人数 W × 单人并行系数 M。系统按最早空闲槽位贪心派发菜品，整单 ETA 取最晚菜品完成时间再加缓冲。
+            </div>
+          </div>
 
-              <div style={{ display: 'flex', flexDirection: 'column', gap: '8px', marginTop: '10px' }}>
-                <span style={{ fontSize: '13px', fontWeight: 600 }}>繁忙时间加权系数 (Busy Factors)：</span>
-                {Object.entries(config.busy_factors).map(([mode, factor]) => (
-                  <div key={mode} style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', fontSize: '12px', paddingLeft: '10px' }}>
-                    <span>
-                      {mode === 'idle' && '🟢 空闲'}
-                      {mode === 'normal' && '⚪ 正常'}
-                      {mode === 'busy' && '🟡 较忙'}
-                      {mode === 'peak' && '🔴 爆单'}
-                    </span>
-                    <input
-                      type="number"
-                      step="0.05"
-                      min="0.5"
-                      className="form-input"
-                      style={{ width: '80px', padding: '4px 8px' }}
-                      value={factor}
-                      onChange={e => {
-                        const next = { ...config.busy_factors, [mode]: parseFloat(e.target.value) };
-                        handleKdsConfigChange('busy_factors', next);
-                      }}
-                    />
-                  </div>
-                ))}
-              </div>
+          <div className="config-card">
+            <h3 className="config-card-title">🥞 华夫饼机独占参数</h3>
+            <div className="eta-config-rows">
+              <label>
+                <span>厨师介入时间 (分钟)</span>
+                <input
+                  type="number"
+                  className="form-input"
+                  min="0"
+                  max="10"
+                  step="0.5"
+                  value={config.waffle_worker_minutes ?? 1}
+                  onChange={e => handleKdsConfigChange('waffle_worker_minutes', Number(e.target.value))}
+                />
+              </label>
+              <label>
+                <span>机器闭锁时间 (分钟)</span>
+                <input
+                  type="number"
+                  className="form-input"
+                  min="1"
+                  max="30"
+                  step="0.5"
+                  value={config.waffle_machine_minutes ?? 5}
+                  onChange={e => handleKdsConfigChange('waffle_machine_minutes', Number(e.target.value))}
+                />
+              </label>
+            </div>
+            <div className="config-help">
+              华夫饼需同时等待厨师槽位和机器空闲；厨师只占用介入时间，机器按闭锁时间串行排队。
+            </div>
+          </div>
+
+          <div className="config-card">
+            <h3 className="config-card-title">📐 当前计算结果</h3>
+            <div className="eta-config-summary">
+              <div><span>总虚拟槽位</span><strong>{Math.max(1, Math.round((config.worker_count ?? 2) * (config.multitasking_factor ?? 2)))}</strong></div>
+              <div><span>人效衰减系数</span><strong>{(config.worker_count ?? 2) <= 2 ? '1.0' : (config.worker_count ?? 2) <= 4 ? '1.1' : '1.2'}</strong></div>
+              <div><span>启用模型</span><strong>文档版全员调度</strong></div>
             </div>
           </div>
         </div>

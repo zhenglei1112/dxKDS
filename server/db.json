@@ -657,27 +657,27 @@
     {
       "id": "s1",
       "name": "灶台",
-      "capacity": 2
+      "capacity": 1
     },
     {
       "id": "s2",
       "name": "炸炉",
-      "capacity": 3
+      "capacity": 1
     },
     {
       "id": "s3",
       "name": "烤箱",
-      "capacity": 3
+      "capacity": 1
     },
     {
       "id": "s4",
       "name": "砧板配菜",
-      "capacity": 2
+      "capacity": 1
     },
     {
       "id": "s5",
       "name": "微波/空炸",
-      "capacity": 2
+      "capacity": 1
     },
     {
       "id": "s6",
@@ -687,11 +687,11 @@
     {
       "id": "s7",
       "name": "备餐",
-      "capacity": 3
+      "capacity": 1
     }
   ],
   "config": {
-    "busy_mode": "idle",
+    "busy_mode": "peak",
     "eta_mode": "station_queue",
     "busy_factors": {
       "idle": 0.8,
@@ -705,7 +705,11 @@
       "busy": 0.4,
       "peak": 0.5
     },
-    "buffer_minutes": 3
+    "buffer_minutes": 1.5,
+    "worker_count": 1,
+    "multitasking_factor": 2,
+    "waffle_worker_minutes": 1,
+    "waffle_machine_minutes": 5
   },
   "orders": [
     {
@@ -1673,6 +1677,402 @@
         }
       ],
       "estimated_finish_at": "2026-06-07T11:55:23.866Z"
+    },
+    {
+      "id": "1021",
+      "table_no": "1",
+      "people_count": 2,
+      "created_at": "2026-06-07T12:31:38.629Z",
+      "started_at": "2026-06-07T12:42:19.453Z",
+      "actual_finish_at": "2026-06-07T12:42:20.233Z",
+      "status": "served",
+      "priority": "normal",
+      "remark": "",
+      "items": [
+        {
+          "id": "item_1780835498629_0",
+          "menu_item_id": "m31",
+          "name": "精选和牛眼肉M5牛排",
+          "quantity": 1,
+          "station": "灶台",
+          "estimated_minutes": 25,
+          "status": "served",
+          "remark": "五分熟 / ",
+          "started_at": "2026-06-07T12:42:19.453Z",
+          "finished_at": "2026-06-07T12:42:20.233Z",
+          "served_at": "2026-06-07T12:42:23.624Z"
+        },
+        {
+          "id": "item_1780835498629_1",
+          "menu_item_id": "m33",
+          "name": "牛肉干香酥椒",
+          "quantity": 1,
+          "station": "炸炉",
+          "estimated_minutes": 7,
+          "status": "served",
+          "remark": "",
+          "started_at": "2026-06-07T12:42:19.453Z",
+          "finished_at": "2026-06-07T12:42:20.233Z",
+          "served_at": "2026-06-07T12:42:23.624Z"
+        },
+        {
+          "id": "item_1780835498629_2",
+          "menu_item_id": "m32",
+          "name": "黄油煎口蘑",
+          "quantity": 1,
+          "station": "灶台",
+          "estimated_minutes": 10,
+          "status": "served",
+          "remark": "",
+          "started_at": "2026-06-07T12:42:19.453Z",
+          "finished_at": "2026-06-07T12:42:20.233Z",
+          "served_at": "2026-06-07T12:42:23.624Z"
+        },
+        {
+          "id": "item_1780835498629_3",
+          "menu_item_id": "m25",
+          "name": "照烧鸡扒配时蔬沙拉",
+          "quantity": 1,
+          "station": "砧板配菜",
+          "estimated_minutes": 8,
+          "status": "served",
+          "remark": "",
+          "started_at": "2026-06-07T12:42:19.453Z",
+          "finished_at": "2026-06-07T12:42:20.233Z",
+          "served_at": "2026-06-07T12:42:23.624Z"
+        }
+      ],
+      "estimated_finish_at": "2026-06-07T12:42:20.240Z"
+    },
+    {
+      "id": "1022",
+      "table_no": "234",
+      "people_count": 2,
+      "dining_type": "dine_in",
+      "created_at": "2026-06-07T12:42:49.684Z",
+      "started_at": "2026-06-07T12:44:22.083Z",
+      "actual_finish_at": "2026-06-07T12:50:24.025Z",
+      "status": "served",
+      "priority": "normal",
+      "remark": "",
+      "items": [
+        {
+          "id": "item_1780836169684_0",
+          "menu_item_id": "m31",
+          "name": "精选和牛眼肉M5牛排",
+          "quantity": 1,
+          "price": 198,
+          "cost": 90,
+          "station": "灶台",
+          "estimated_minutes": 25,
+          "status": "served",
+          "remark": "七分熟 / ",
+          "started_at": "2026-06-07T12:44:22.083Z",
+          "finished_at": "2026-06-07T12:50:24.025Z",
+          "served_at": "2026-06-07T13:16:24.278Z"
+        },
+        {
+          "id": "item_1780836169684_1",
+          "menu_item_id": "m35",
+          "name": "匈牙利番茄烩牛肉",
+          "quantity": 1,
+          "price": 58,
+          "cost": 31,
+          "station": "灶台",
+          "estimated_minutes": 12,
+          "status": "served",
+          "remark": "",
+          "started_at": "2026-06-07T12:44:22.083Z",
+          "finished_at": "2026-06-07T12:50:24.025Z",
+          "served_at": "2026-06-07T13:16:24.278Z"
+        },
+        {
+          "id": "item_1780836169684_2",
+          "menu_item_id": "m42",
+          "name": "番茄炖苏格兰蛋",
+          "quantity": 1,
+          "price": 28,
+          "cost": 5,
+          "station": "炸炉",
+          "estimated_minutes": 25,
+          "status": "served",
+          "remark": "",
+          "started_at": "2026-06-07T12:44:22.083Z",
+          "finished_at": "2026-06-07T12:50:24.025Z",
+          "served_at": "2026-06-07T13:16:24.278Z"
+        },
+        {
+          "id": "item_1780836169684_3",
+          "menu_item_id": "m41",
+          "name": "肉酱芝士薯条",
+          "quantity": 1,
+          "price": 35,
+          "cost": 9.5,
+          "station": "炸炉",
+          "estimated_minutes": 7,
+          "status": "served",
+          "remark": "",
+          "started_at": "2026-06-07T12:44:22.083Z",
+          "finished_at": "2026-06-07T12:50:24.025Z",
+          "served_at": "2026-06-07T13:16:24.278Z"
+        },
+        {
+          "id": "item_1780836169684_4",
+          "menu_item_id": "m14",
+          "name": "黑胡椒牛柳意面",
+          "quantity": 1,
+          "price": 39.9,
+          "cost": 9.2,
+          "station": "灶台",
+          "estimated_minutes": 8,
+          "status": "served",
+          "remark": "",
+          "started_at": "2026-06-07T12:44:22.083Z",
+          "finished_at": "2026-06-07T12:50:24.025Z",
+          "served_at": "2026-06-07T13:16:24.278Z"
+        },
+        {
+          "id": "item_1780836169684_5",
+          "menu_item_id": "m8",
+          "name": "冰激凌华夫饼",
+          "quantity": 1,
+          "price": 58,
+          "cost": 12.8,
+          "station": "华夫饼机",
+          "estimated_minutes": 6,
+          "status": "served",
+          "remark": "",
+          "started_at": "2026-06-07T12:44:22.083Z",
+          "finished_at": "2026-06-07T12:50:24.025Z",
+          "served_at": "2026-06-07T13:16:24.278Z"
+        },
+        {
+          "id": "item_1780836169684_6",
+          "menu_item_id": "m2",
+          "name": "秘制酱烤鸡翅",
+          "quantity": 1,
+          "price": 38,
+          "cost": 14,
+          "station": "微波/空炸",
+          "estimated_minutes": 9,
+          "status": "served",
+          "remark": "",
+          "started_at": "2026-06-07T12:44:22.083Z",
+          "finished_at": "2026-06-07T12:50:24.025Z",
+          "served_at": "2026-06-07T13:16:24.278Z"
+        }
+      ],
+      "estimated_finish_at": "2026-06-07T13:16:14.097Z"
+    },
+    {
+      "id": "1023",
+      "table_no": "345",
+      "people_count": 2,
+      "dining_type": "dine_in",
+      "created_at": "2026-06-07T12:43:15.049Z",
+      "started_at": "2026-06-07T12:50:25.608Z",
+      "actual_finish_at": "2026-06-07T13:16:28.730Z",
+      "status": "served",
+      "priority": "normal",
+      "remark": "",
+      "items": [
+        {
+          "id": "item_1780836195048_0",
+          "menu_item_id": "m8",
+          "name": "冰激凌华夫饼",
+          "quantity": 1,
+          "price": 58,
+          "cost": 12.8,
+          "station": "华夫饼机",
+          "estimated_minutes": 6,
+          "status": "served",
+          "remark": "",
+          "started_at": "2026-06-07T12:50:25.608Z",
+          "finished_at": "2026-06-07T13:16:28.730Z",
+          "served_at": "2026-06-07T13:16:32.270Z"
+        },
+        {
+          "id": "item_1780836195048_1",
+          "menu_item_id": "m15",
+          "name": "香煎龙利鱼鲜虾奶油意面",
+          "quantity": 1,
+          "price": 42,
+          "cost": 14.7,
+          "station": "灶台",
+          "estimated_minutes": 12,
+          "status": "served",
+          "remark": "",
+          "started_at": "2026-06-07T12:50:25.608Z",
+          "finished_at": "2026-06-07T13:16:28.730Z",
+          "served_at": "2026-06-07T13:16:32.270Z"
+        },
+        {
+          "id": "item_1780836195049_2",
+          "menu_item_id": "m14",
+          "name": "黑胡椒牛柳意面",
+          "quantity": 1,
+          "price": 39.9,
+          "cost": 9.2,
+          "station": "灶台",
+          "estimated_minutes": 8,
+          "status": "served",
+          "remark": "",
+          "started_at": "2026-06-07T12:50:25.608Z",
+          "finished_at": "2026-06-07T13:16:28.730Z",
+          "served_at": "2026-06-07T13:16:32.270Z"
+        },
+        {
+          "id": "item_1780836195049_3",
+          "menu_item_id": "m13",
+          "name": "黑松露配杂菌培根奶油意面",
+          "quantity": 1,
+          "price": 39.9,
+          "cost": 11,
+          "station": "灶台",
+          "estimated_minutes": 12,
+          "status": "served",
+          "remark": "",
+          "started_at": "2026-06-07T12:50:25.608Z",
+          "finished_at": "2026-06-07T13:16:28.730Z",
+          "served_at": "2026-06-07T13:16:32.270Z"
+        },
+        {
+          "id": "item_1780836195049_4",
+          "menu_item_id": "m19",
+          "name": "黑松露蘑菇烩饭",
+          "quantity": 1,
+          "price": 38,
+          "cost": 8.6,
+          "station": "灶台",
+          "estimated_minutes": 10,
+          "status": "served",
+          "remark": "",
+          "started_at": "2026-06-07T12:50:25.608Z",
+          "finished_at": "2026-06-07T13:16:28.730Z",
+          "served_at": "2026-06-07T13:16:32.270Z"
+        },
+        {
+          "id": "item_1780836195049_5",
+          "menu_item_id": "m20",
+          "name": "酱牛肋山药烩饭",
+          "quantity": 1,
+          "price": 38,
+          "cost": 12,
+          "station": "灶台",
+          "estimated_minutes": 10,
+          "status": "served",
+          "remark": "",
+          "started_at": "2026-06-07T12:50:25.608Z",
+          "finished_at": "2026-06-07T13:16:28.730Z",
+          "served_at": "2026-06-07T13:16:32.270Z"
+        }
+      ],
+      "estimated_finish_at": "2026-06-07T13:16:28.738Z"
+    },
+    {
+      "id": "1024",
+      "table_no": "1",
+      "people_count": 2,
+      "dining_type": "dine_in",
+      "created_at": "2026-06-07T13:16:14.086Z",
+      "started_at": "2026-06-07T13:45:08.258Z",
+      "actual_finish_at": "2026-06-07T13:45:17.272Z",
+      "status": "served",
+      "priority": "normal",
+      "remark": "",
+      "items": [
+        {
+          "id": "item_1780838174086_0",
+          "menu_item_id": "m31",
+          "name": "精选和牛眼肉M5牛排",
+          "quantity": 1,
+          "price": 198,
+          "cost": 90,
+          "station": "灶台",
+          "estimated_minutes": 25,
+          "status": "served",
+          "remark": "七分熟 / ",
+          "started_at": "2026-06-07T13:45:08.258Z",
+          "finished_at": "2026-06-07T13:45:17.272Z",
+          "served_at": "2026-06-07T13:45:56.461Z"
+        },
+        {
+          "id": "item_1780838174086_1",
+          "menu_item_id": "m30",
+          "name": "榴莲披萨",
+          "quantity": 1,
+          "price": 68,
+          "cost": 24.7,
+          "station": "烤箱",
+          "estimated_minutes": 18,
+          "status": "served",
+          "remark": "",
+          "started_at": "2026-06-07T13:45:08.258Z",
+          "finished_at": "2026-06-07T13:45:17.272Z",
+          "served_at": "2026-06-07T13:45:56.461Z"
+        },
+        {
+          "id": "item_1780838174086_2",
+          "menu_item_id": "m27",
+          "name": "蒂莎Delicious沙拉",
+          "quantity": 1,
+          "price": 58,
+          "cost": 18,
+          "station": "砧板配菜",
+          "estimated_minutes": 8,
+          "status": "served",
+          "remark": "",
+          "started_at": "2026-06-07T13:45:08.258Z",
+          "finished_at": "2026-06-07T13:45:17.272Z",
+          "served_at": "2026-06-07T13:45:56.461Z"
+        },
+        {
+          "id": "item_1780838174086_3",
+          "menu_item_id": "m13",
+          "name": "黑松露配杂菌培根奶油意面",
+          "quantity": 1,
+          "price": 39.9,
+          "cost": 11,
+          "station": "灶台",
+          "estimated_minutes": 12,
+          "status": "served",
+          "remark": "",
+          "started_at": "2026-06-07T13:45:08.258Z",
+          "finished_at": "2026-06-07T13:45:17.272Z",
+          "served_at": "2026-06-07T13:45:56.461Z"
+        },
+        {
+          "id": "item_1780838174086_4",
+          "menu_item_id": "m7",
+          "name": "原味华夫饼",
+          "quantity": 1,
+          "price": 43,
+          "cost": 9.8,
+          "station": "华夫饼机",
+          "estimated_minutes": 6,
+          "status": "served",
+          "remark": "",
+          "started_at": "2026-06-07T13:45:08.258Z",
+          "finished_at": "2026-06-07T13:45:17.272Z",
+          "served_at": "2026-06-07T13:45:56.461Z"
+        },
+        {
+          "id": "item_1780838174086_5",
+          "menu_item_id": "m6",
+          "name": "小吃拼盘",
+          "quantity": 1,
+          "price": 48,
+          "cost": 14.22,
+          "station": "炸炉",
+          "estimated_minutes": 10,
+          "status": "served",
+          "remark": "",
+          "started_at": "2026-06-07T13:45:08.258Z",
+          "finished_at": "2026-06-07T13:45:17.272Z",
+          "served_at": "2026-06-07T13:45:56.461Z"
+        }
+      ],
+      "estimated_finish_at": "2026-06-07T13:45:53.047Z"
     }
   ]
 }

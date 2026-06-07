@@ -16,6 +16,21 @@ const baseDir = isPackaged ? path.dirname(process.execPath) : __dirname;
 // 检测是否为生产模式或已打包模式
 const isProd = process.env.NODE_ENV === 'production' || isPackaged;
 
+function normalizeEtaConfig(config = {}) {
+  const numberOrDefault = (value, fallback) => {
+    const n = Number(value);
+    return Number.isFinite(n) ? n : fallback;
+  };
+
+  return {
+    worker_count: Math.min(5, Math.max(1, Math.round(numberOrDefault(config.worker_count, 2)))),
+    multitasking_factor: Math.min(5, Math.max(1, numberOrDefault(config.multitasking_factor, 2))),
+    buffer_minutes: Math.min(30, Math.max(0, numberOrDefault(config.buffer_minutes, 1.5))),
+    waffle_worker_minutes: Math.min(10, Math.max(0, numberOrDefault(config.waffle_worker_minutes, 1))),
+    waffle_machine_minutes: Math.min(30, Math.max(1, numberOrDefault(config.waffle_machine_minutes, 5)))
+  };
+}
+
 async function startServer() {
   const app = express();
   app.use(express.json());
@@ -126,7 +141,7 @@ async function startServer() {
 
   app.put('/api/config', async (req, res) => {
     const currentConfig = await db.getConfig();
-    const newConfig = { ...currentConfig, ...req.body };
+    const newConfig = normalizeEtaConfig({ ...currentConfig, ...req.body });
     await db.saveConfig(newConfig);
     await triggerUpdate();
     res.json({ success: true, config: newConfig });

@@ -25,11 +25,11 @@ async function init() {
         menu: [], 
         kitchen_stations: [], 
         config: {
-          busy_mode: "normal",
-          eta_mode: "station_queue",
-          busy_factors: { "idle": 0.8, "normal": 1.0, "busy": 1.25, "peak": 1.5 },
-          parallel_coefs: { "idle": 0.2, "normal": 0.3, "busy": 0.4, "peak": 0.5 },
-          buffer_minutes: 3
+          worker_count: 2,
+          multitasking_factor: 2,
+          buffer_minutes: 1.5,
+          waffle_worker_minutes: 1,
+          waffle_machine_minutes: 5
         }, 
         orders: [] 
       };

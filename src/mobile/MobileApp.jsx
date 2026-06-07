@@ -29,6 +29,16 @@ function minutesBetween(from, now) {
 
 function remainingText(order, now) {
   if (!order.estimated_finish_at) return '待估算';
+  if (order.status === 'ready') return '待传菜';
+  if (order.status === 'pending') {
+    const estTime = new Date(order.estimated_finish_at);
+    const diff = estTime.getTime() - now;
+    if (diff <= 0) {
+      const minutes = Math.ceil(Math.abs(diff) / 60000);
+      return `超预计 ${minutes} 分钟`;
+    }
+    return `预计完成 ${estTime.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}`;
+  }
   const diff = new Date(order.estimated_finish_at).getTime() - now;
   const minutes = Math.ceil(Math.abs(diff) / 60000);
   return diff < 0 ? `超时 ${minutes} 分钟` : `剩余 ${minutes} 分钟`;
