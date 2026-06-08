@@ -114,6 +114,8 @@
                                              .replace("href=\"/manifest.webmanifest", "href=\"" + proxyPrefix + "/manifest.webmanifest")
                                              .replace("href=\"/pwa-icon.svg", "href=\"" + proxyPrefix + "/pwa-icon.svg")
                                              .replace("src=\"/pwa-icon.svg", "src=\"" + proxyPrefix + "/pwa-icon.svg")
+                                             .replace("href=\"/apple-touch-icon.png", "href=\"" + proxyPrefix + "/apple-touch-icon.png")
+                                             .replace("src=\"/apple-touch-icon.png", "src=\"" + proxyPrefix + "/apple-touch-icon.png")
                                              .replace("register('/sw.js", "register('" + proxyPrefix + "/sw.js")
                                              .replace("register(\"/sw.js", "register(\"" + proxyPrefix + "/sw.js");
 
