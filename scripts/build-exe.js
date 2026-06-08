@@ -130,6 +130,13 @@ fs.copyFileSync(
 );
 console.log('  ✓ db.json 数据文件');
 
+// 拷贝 kds-proxy/
+const proxySrc = path.join(rootDir, 'kds-proxy');
+if (fs.existsSync(proxySrc)) {
+  fs.cpSync(proxySrc, path.join(releaseDir, 'kds-proxy'), { recursive: true });
+  console.log('  ✓ kds-proxy/ Tomcat 代理应用');
+}
+
 // 统计产物大小
 const exeSize = (fs.statSync(exePath).size / 1024 / 1024).toFixed(1);
 
@@ -139,9 +146,11 @@ console.log('══════════════════════�
 console.log(`\n  发布目录: ${releaseDir}`);
 console.log(`  ├── dx-kds.exe   主程序 (${exeSize} MB)`);
 console.log('  ├── dist/        前端资源');
+console.log('  ├── kds-proxy/   Tomcat 代理应用包');
 console.log('  └── db.json      数据文件');
 console.log('\n  使用方法:');
 console.log('  1. 将 release/ 文件夹整体拷贝到 Windows 服务器');
 console.log('  2. 双击 dx-kds.exe 启动服务');
-console.log('  3. 客户端浏览器访问 http://服务器IP:8088');
+console.log('  3. 将 kds-proxy/ 文件夹拷贝到 Tomcat 的 webapps/ 目录');
+console.log('  4. 手机或浏览器访问 https://Tomcat服务器IP:Tomcat端口/kds-proxy/ ');
 console.log('');

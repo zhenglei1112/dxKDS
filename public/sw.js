@@ -1,11 +1,12 @@
 const CACHE_NAME = 'dx-kds-static-v1';
+const BASE_PATH = new URL(self.registration.scope).pathname.replace(/\/$/, '');
 const STATIC_ASSETS = [
-  '/',
-  '/m/foh',
-  '/m/kitchen',
-  '/m/runner',
-  '/manifest.webmanifest',
-  '/pwa-icon.svg'
+  `${BASE_PATH}/`,
+  `${BASE_PATH}/m/foh`,
+  `${BASE_PATH}/m/kitchen`,
+  `${BASE_PATH}/m/runner`,
+  `${BASE_PATH}/manifest.webmanifest`,
+  `${BASE_PATH}/pwa-icon.svg`
 ];
 
 self.addEventListener('install', event => {
@@ -22,10 +23,10 @@ self.addEventListener('activate', event => {
 
 self.addEventListener('fetch', event => {
   const url = new URL(event.request.url);
-  if (url.pathname.startsWith('/api/')) return;
+  if (url.pathname.startsWith(`${BASE_PATH}/api/`)) return;
 
   if (event.request.mode === 'navigate') {
-    event.respondWith(fetch(event.request).catch(() => caches.match('/')));
+    event.respondWith(fetch(event.request).catch(() => caches.match(`${BASE_PATH}/`)));
     return;
   }
 

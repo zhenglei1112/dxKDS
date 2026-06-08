@@ -1,6 +1,6 @@
 import React, { useMemo, useState, useEffect } from 'react';
 import { useKdsState } from '../hooks/useKdsState';
-import { createOrder, updateItemStatus, updateOrderStatus, updateRush } from '../services/orderApi';
+import { createOrder, updateItemStatus, updateOrderStatus, updateRush, getApiUrl } from '../services/orderApi';
 import './mobile.css';
 
 const statusText = {
@@ -125,10 +125,12 @@ function ConnectionBar({ connection }) {
 }
 
 function MobileTabs({ current, counts }) {
+  const mIndex = current.indexOf('/m/');
+  const basePath = mIndex !== -1 ? current.substring(0, mIndex) : '';
   const tabs = [
-    ['/m/foh', '前厅', counts.queue],
-    ['/m/kitchen', '后厨', counts.kitchen],
-    ['/m/runner', '传菜', counts.runner]
+    [basePath + '/m/foh', '前厅', counts.queue],
+    [basePath + '/m/kitchen', '后厨', counts.kitchen],
+    [basePath + '/m/runner', '传菜', counts.runner]
   ];
 
   return (
@@ -286,7 +288,7 @@ function MobileFoh({ kds, now }) {
                 >
                   {selectedQty > 0 && <span className="mobile-menu-qty">{selectedQty}</span>}
                   <span className="mobile-menu-image">
-                    {item.image ? <img src={item.image} alt={item.name} /> : <span aria-hidden="true">♨</span>}
+                    {item.image ? <img src={getApiUrl(item.image)} alt={item.name} /> : <span aria-hidden="true">♨</span>}
                   </span>
                   <span className="mobile-menu-name">{item.name}</span>
                   <strong className="mobile-menu-price">{priceText(item.price)}</strong>

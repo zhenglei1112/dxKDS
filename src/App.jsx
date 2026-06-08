@@ -1,4 +1,5 @@
 import React, { useState, useEffect, useRef } from 'react';
+import { getApiUrl } from './services/orderApi';
 
 const ADMIN_PASSWORD = '8888';
 
@@ -196,7 +197,7 @@ export default function App() {
     let eventSource;
     function connect() {
       console.log('Connecting to SSE events...');
-      eventSource = new EventSource('/api/events');
+      eventSource = new EventSource(getApiUrl('/api/events'));
 
       eventSource.onopen = () => {
         setIsConnected(true);
@@ -237,7 +238,7 @@ export default function App() {
 
   const fetchStats = async () => {
     try {
-      const res = await fetch('/api/stats');
+      const res = await fetch(getApiUrl('/api/stats'));
       const data = await res.json();
       setStats(data);
     } catch (err) {
@@ -322,7 +323,7 @@ export default function App() {
     };
 
     try {
-      const res = await fetch('/api/orders', {
+      const res = await fetch(getApiUrl('/api/orders'), {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(payload)
@@ -340,7 +341,7 @@ export default function App() {
 
   const triggerRushOrder = async (orderId, currentPriority) => {
     try {
-      await fetch(`/api/orders/${orderId}/rush`, {
+      await fetch(getApiUrl(`/api/orders/${orderId}/rush`), {
         method: 'PUT',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ priority: currentPriority === 'rush' ? 'normal' : 'rush' })
@@ -352,7 +353,7 @@ export default function App() {
 
   const triggerConfirmServed = async (orderId) => {
     try {
-      await fetch(`/api/orders/${orderId}/status`, {
+      await fetch(getApiUrl(`/api/orders/${orderId}/status`), {
         method: 'PUT',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ status: 'served' })
@@ -367,7 +368,7 @@ export default function App() {
   // ==========================================
   const triggerUpdateOrderStatus = async (orderId, status) => {
     try {
-      await fetch(`/api/orders/${orderId}/status`, {
+      await fetch(getApiUrl(`/api/orders/${orderId}/status`), {
         method: 'PUT',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ status })
@@ -379,7 +380,7 @@ export default function App() {
 
   const triggerUpdateItemStatus = async (orderId, itemId, status, reason = '') => {
     try {
-      await fetch(`/api/orders/${orderId}/items/${itemId}/status`, {
+      await fetch(getApiUrl(`/api/orders/${orderId}/items/${itemId}/status`), {
         method: 'PUT',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ status, reason })
@@ -398,7 +399,7 @@ export default function App() {
     }));
 
     try {
-      const res = await fetch('/api/orders/items/bulk-status', {
+      const res = await fetch(getApiUrl('/api/orders/items/bulk-status'), {
         method: 'PUT',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ item_ids: itemIds, status: targetStatus })
@@ -414,7 +415,7 @@ export default function App() {
 
   const handleKdsConfigChange = async (field, val) => {
     try {
-      await fetch('/api/config', {
+      await fetch(getApiUrl('/api/config'), {
         method: 'PUT',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ [field]: val })
@@ -429,7 +430,7 @@ export default function App() {
   // ==========================================
   const handleToggleMenuStatus = async (item) => {
     try {
-      await fetch(`/api/menu/${item.id}`, {
+      await fetch(getApiUrl(`/api/menu/${item.id}`), {
         method: 'PUT',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ active: !item.active })
@@ -442,7 +443,7 @@ export default function App() {
   const handleUpdateMenuTime = async (itemId, minutes) => {
     if (isNaN(minutes) || minutes <= 0) return;
     try {
-      await fetch(`/api/menu/${itemId}`, {
+      await fetch(getApiUrl(`/api/menu/${itemId}`), {
         method: 'PUT',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ base_minutes: Number(minutes) })
@@ -455,7 +456,7 @@ export default function App() {
 
   const handleUpdateMenuField = async (itemId, field, value) => {
     try {
-      await fetch(`/api/menu/${itemId}`, {
+      await fetch(getApiUrl(`/api/menu/${itemId}`), {
         method: 'PUT',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ [field]: field === 'price' || field === 'cost' ? Number(value) || 0 : value })
@@ -606,11 +607,11 @@ export default function App() {
                       <div className="menu-card-image-wrap">
                         <img
                           className="menu-card-image"
-                          src={item.image || '/menu-placeholder.svg'}
+                          src={getApiUrl(item.image || '/menu-placeholder.svg')}
                           alt={item.name}
                           loading="lazy"
                           onError={e => {
-                            e.currentTarget.src = '/menu-placeholder.svg';
+                            e.currentTarget.src = getApiUrl('/menu-placeholder.svg');
                           }}
                         />
                       </div>

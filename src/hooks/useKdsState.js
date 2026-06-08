@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
+import { getApiUrl } from '../services/orderApi';
 
 const emptyState = {
   orders: [],
@@ -34,7 +35,7 @@ export function useKdsState() {
   }, []);
 
   const refreshState = useCallback(async () => {
-    const res = await fetch('/api/state');
+    const res = await fetch(getApiUrl('/api/state'));
     if (!res.ok) throw new Error('状态同步失败');
     const payload = await res.json();
     applyPayload(payload);
@@ -54,7 +55,7 @@ export function useKdsState() {
       }
 
       if (closed) return;
-      eventSource = new EventSource('/api/events');
+      eventSource = new EventSource(getApiUrl('/api/events'));
 
       eventSource.onopen = () => {
         setConnection('online');

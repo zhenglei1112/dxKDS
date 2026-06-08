@@ -2,9 +2,10 @@ import React from 'react';
 import ReactDOM from 'react-dom/client';
 import App from './App';
 import MobileApp from './mobile/MobileApp';
+import { getBasePath } from './services/orderApi';
 import './index.css';
 
-const RootApp = window.location.pathname.startsWith('/m/') ? MobileApp : App;
+const RootApp = window.location.pathname.includes('/m/') ? MobileApp : App;
 
 ReactDOM.createRoot(document.getElementById('root')).render(
   <React.StrictMode>
@@ -14,6 +15,6 @@ ReactDOM.createRoot(document.getElementById('root')).render(
 
 if ('serviceWorker' in navigator) {
   window.addEventListener('load', () => {
-    navigator.serviceWorker.register('/sw.js').catch(() => {});
+    navigator.serviceWorker.register(`${getBasePath()}/sw.js`).catch(() => {});
   });
 }
